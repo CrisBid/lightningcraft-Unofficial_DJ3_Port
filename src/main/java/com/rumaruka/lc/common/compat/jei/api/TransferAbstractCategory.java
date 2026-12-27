@@ -9,7 +9,7 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.library.util.RecipeUtil;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -78,6 +78,6 @@ public abstract class TransferAbstractCategory<T extends TransformRecipe> extend
 
 
         builder.addSlot(OUTPUT, 61, 19)
-                .addItemStack(RecipeUtil.getResultItem(recipe.value()));
+                .addItemStack(recipe.value().getResultItem(net.minecraft.client.Minecraft.getInstance().level.registryAccess()));
     }
 }

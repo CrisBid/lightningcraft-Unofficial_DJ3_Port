@@ -16,10 +16,9 @@ public class LCCreativeTabs {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> tab = CREATIVE_MODE_TABS.register("lightningcraft",() -> CreativeModeTab.builder()
             .icon(()-> new ItemStack(LCItems.LIGHTNING.get()))
-            .title(Component.translatable("itemGroup.lc"))
+            .title(Component.translatable("itemGroup.lightningcraft"))
             .displayItems((p_270258_, p_259752_) ->  {
-              LCItems.getAllItems().forEach(p_259752_::accept);
-              LCItems.getToolsItems().forEach(p_259752_::accept);
+              LCItems.creativeTabItems().forEach(p_259752_::accept);
             })
 
             .build()

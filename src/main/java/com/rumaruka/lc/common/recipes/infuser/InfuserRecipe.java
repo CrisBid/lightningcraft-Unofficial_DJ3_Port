@@ -15,7 +15,7 @@ public class InfuserRecipe extends AbstractSingleIngredientRecipe {
     public static final RecipeType<InfuserRecipe> RECIPE_TYPE = new RecipeType<InfuserRecipe>() {
         @Override
         public String toString() {
-            return "lc:infuser";
+            return com.rumaruka.lc.LightningCraft.MODID + ":infuser";
         }
     };
 

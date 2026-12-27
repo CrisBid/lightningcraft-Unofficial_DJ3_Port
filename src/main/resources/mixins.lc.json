@@ -6,6 +6,6 @@
   "mixins": [
    
   ],
-  "refmap": "lc.mixin-refmap.json",
+  "refmap": "lightningcraft.mixin-refmap.json",
   "minVersion": "0.8"
 }

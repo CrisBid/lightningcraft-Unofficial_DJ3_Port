@@ -17,7 +17,7 @@ public class TransformRecipe extends APITransferRecipe {
     public static final RecipeType<TransformRecipe> RECIPE_TYPE = new RecipeType<TransformRecipe>() {
         @Override
         public String toString() {
-            return "lc:transform";
+            return com.rumaruka.lc.LightningCraft.MODID + ":transform";
         }
     };
 

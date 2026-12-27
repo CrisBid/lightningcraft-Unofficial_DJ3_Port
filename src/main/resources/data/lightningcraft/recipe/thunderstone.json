@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QXQ",
+    "XOX",
+    "QXQ"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:cobblestones"
+    },
+    "O": {
+      "tag": "c:obsidians"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:thunderstone",
+    "count": 4
+  }
+}

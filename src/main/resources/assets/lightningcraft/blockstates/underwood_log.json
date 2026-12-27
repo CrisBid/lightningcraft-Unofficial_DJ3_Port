@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lightningcraft:block/underwood_log"
+    },
+    "axis=z": {
+      "model": "lightningcraft:block/underwood_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "lightningcraft:block/underwood_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

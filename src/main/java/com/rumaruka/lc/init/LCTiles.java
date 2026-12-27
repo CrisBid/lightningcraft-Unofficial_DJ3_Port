@@ -18,7 +18,7 @@ public class LCTiles {
 
     }
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InfuserBE>> INFUSER_BE = TILES.register("infuser", () -> BlockEntityType.Builder.of(InfuserBE::new, LCBlocks.INFUSER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InfuserBE>> INFUSER_BE = TILES.register("infuser", () -> BlockEntityType.Builder.of(InfuserBE::new, LCBlocks.LIGHTNING_INFUSER.get()).build(null));
 
 
 }

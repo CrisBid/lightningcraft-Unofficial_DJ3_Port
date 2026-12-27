@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lightningcraft:skyfather_block"
+    }
+  ],
+  "result": {
+    "id": "lightningcraft:skyfather_ingot",
+    "count": 9
+  }
+}

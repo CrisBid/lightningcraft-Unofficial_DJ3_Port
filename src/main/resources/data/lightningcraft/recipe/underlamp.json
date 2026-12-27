@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RBR",
+    "BLB",
+    "RBR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:glowstone"
+    },
+    "B": {
+      "item": "lightningcraft:chiseled_understone_bricks"
+    },
+    "L": {
+      "item": "lightningcraft:underworld_lantern"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:underlamp",
+    "count": 4
+  }
+}

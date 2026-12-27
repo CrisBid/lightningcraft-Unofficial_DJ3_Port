@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/electricium"
+  },
+  "result": {
+    "id": "lightningcraft:electricium_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

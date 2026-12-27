@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lightningcraft:thunderstone_bricks"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:thunderstone_brick_slab",
+    "count": 6
+  }
+}

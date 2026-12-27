@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/mystic"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:mystic_plate",
+    "count": 3
+  }
+}

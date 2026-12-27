@@ -13,8 +13,7 @@ import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.common.Constants;
-import mezz.jei.library.util.RecipeUtil;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -38,7 +37,7 @@ public abstract class AbstractSingleIngredientCategory<T extends AbstractCustomR
         this.localizedName = Component.translatable(translationKey);
         this.cachedArrows = CacheBuilder.newBuilder().maximumSize(25L).build(new CacheLoader<Integer, IDrawableAnimated>() {
             public IDrawableAnimated load(Integer cookTime) {
-                return guiHelper.drawableBuilder(Constants.RECIPE_GUI_VANILLA, 82, 128, 24, 17).buildAnimated(100, IDrawableAnimated.StartDirection.LEFT, false);
+                return guiHelper.drawableBuilder(ModConts.RECIPE_GUI_VANILLA, 82, 128, 24, 17).buildAnimated(100, IDrawableAnimated.StartDirection.LEFT, false);
             }
         });
     }
@@ -87,6 +86,6 @@ public abstract class AbstractSingleIngredientCategory<T extends AbstractCustomR
         }
 
         builder.addSlot(OUTPUT, 61, 19)
-                .addItemStack(RecipeUtil.getResultItem(recipe.value()));
+                .addItemStack(recipe.value().getResultItem(net.minecraft.client.Minecraft.getInstance().level.registryAccess()));
     }
 }

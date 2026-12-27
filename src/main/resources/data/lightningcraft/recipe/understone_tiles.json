@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": {
+      "item": "lightningcraft:understone_bricks"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:understone_tiles",
+    "count": 4
+  }
+}

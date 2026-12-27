@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lightningcraft:block/demonstone_brick_slab"
+    },
+    "type=top": {
+      "model": "lightningcraft:block/demonstone_brick_slab_top"
+    },
+    "type=double": {
+      "model": "lightningcraft:block/demonstone_bricks"
+    }
+  }
+}

@@ -19,7 +19,7 @@ import static com.rumaruka.lc.LightningCraft.MODID;
 
 @Mod(MODID)
 public class LightningCraft {
-    public static final String MODID = "lc";
+    public static final String MODID = "lightningcraft";
     public static final Logger logger = LogManager.getLogger();
 
     public LightningCraft(IEventBus bus) {

@@ -1,9 +1,0 @@
- {
-    "parent": "block/orientable",
-    "textures": {
-        "top": "simplegrinder:block/top",
-        "front": "simplegrinder:block/on",
-        "side": "simplegrinder:block/side"
-    }
-}
- 

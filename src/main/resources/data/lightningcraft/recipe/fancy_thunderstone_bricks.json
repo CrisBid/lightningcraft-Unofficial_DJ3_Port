@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": {
+      "item": "lightningcraft:chiseled_thunderstone_bricks"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:fancy_thunderstone_bricks",
+    "count": 4
+  }
+}

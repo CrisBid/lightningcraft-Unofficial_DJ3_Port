@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "RXR",
+    " R "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/skyfather"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_upgrade"
+  }
+}

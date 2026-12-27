@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "lightningcraft:underwood_log"
+    }
+  ],
+  "result": {
+    "id": "lightningcraft:underwood_planks",
+    "count": 4
+  }
+}

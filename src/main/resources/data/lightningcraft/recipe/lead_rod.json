@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  X",
+    " X ",
+    "X  "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lead_rod"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ]
+}

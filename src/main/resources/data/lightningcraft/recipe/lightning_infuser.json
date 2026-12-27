@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XCX",
+    "XAX",
+    "XIX"
+  ],
+  "key": {
+    "X": {
+      "item": "lightningcraft:thunderstone"
+    },
+    "I": {
+      "tag": "c:plates/gold"
+    },
+    "A": {
+      "tag": "c:rods/electricium"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_infuser"
+  }
+}

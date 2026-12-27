@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/skyfather"
+  },
+  "result": {
+    "id": "lightningcraft:skyfather_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

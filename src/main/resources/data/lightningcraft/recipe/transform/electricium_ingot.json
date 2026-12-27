@@ -1,0 +1,17 @@
+{
+  "type": "lightningcraft:transform",
+  "base": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "id": "lightningcraft:electricium_ingot"
+  }
+}

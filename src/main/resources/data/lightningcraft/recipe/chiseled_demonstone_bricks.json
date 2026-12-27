@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": {
+      "item": "lightningcraft:demonstone_brick_slab"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:chiseled_demonstone_bricks"
+  }
+}

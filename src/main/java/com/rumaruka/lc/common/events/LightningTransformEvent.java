@@ -40,8 +40,9 @@ public class LightningTransformEvent {
     private static void transformLightning(ItemEntity entity) {
         var level = entity.level();
         if (!level.isClientSide()) {
-            var region = new AABB(entity.getX() - 1, entity.getY() - 1, entity.getZ() - 1, entity.getX() + 1, entity.getY() + 1, entity.getZ() + 1);
-            List<ItemEntity> itemEntities = level.getEntities(null, region).stream().filter(e -> e instanceof ItemEntity && !e.isRemoved()).map(e -> (ItemEntity) e).toList();
+            // PORT (DJ3 1.21.1): o original juntava os itens a até 2 blocos do item atingido (EntityItemEvents)
+            var region = entity.getBoundingBox().inflate(2);
+            List<ItemEntity> itemEntities = level.getEntitiesOfClass(ItemEntity.class, region, e -> !e.isRemoved() && e.distanceTo(entity) <= 2);
             for (var holder : level.getRecipeManager().getAllRecipesFor(TransformRecipe.RECIPE_TYPE)) {
                 var recipe = holder.value();
                 if (recipe.getIngredients().isEmpty()) continue;
@@ -99,7 +100,8 @@ public class LightningTransformEvent {
         final double ySpeed = random.nextDouble() * .25 - 0.125;
         final double zSpeed = random.nextDouble() * .25 - 0.125;
 
-        final ItemEntity newEntity = new ItemEntity(level, x, y, z, craftResult);
+        // PORT (DJ3 1.21.1): imune ao raio, como o EntityLCItem do original
+        final ItemEntity newEntity = new com.rumaruka.lc.common.entities.LCItemEntity(level, x, y, z, craftResult);
 
         newEntity.setDeltaMovement(xSpeed, ySpeed, zSpeed);
         return newEntity;

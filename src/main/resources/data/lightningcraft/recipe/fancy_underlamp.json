@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AB",
+    "BA"
+  ],
+  "key": {
+    "A": {
+      "item": "lightningcraft:underworld_lantern"
+    },
+    "B": {
+      "item": "lightningcraft:underlamp"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:fancy_underlamp",
+    "count": 4
+  }
+}

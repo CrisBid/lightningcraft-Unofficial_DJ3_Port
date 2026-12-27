@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lightningcraft:guards_bone"
+    }
+  ],
+  "result": {
+    "id": "lightningcraft:guards_bonemeal",
+    "count": 3
+  }
+}

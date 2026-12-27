@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lightningcraft:block/lightning_infuser",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "lightningcraft:block/lightning_infuser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lightningcraft:block/lightning_infuser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lightningcraft:block/lightning_infuser",
+      "y": 270
+    }
+  }
+}

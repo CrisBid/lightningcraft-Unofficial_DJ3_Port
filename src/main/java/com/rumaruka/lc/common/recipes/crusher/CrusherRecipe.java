@@ -13,7 +13,7 @@ public class CrusherRecipe extends AbstractSingleIngredientRecipe {
     public static final RecipeType<CrusherRecipe> RECIPE_TYPE = new RecipeType<CrusherRecipe>() {
         @Override
         public String toString() {
-            return "lc:crusher";
+            return com.rumaruka.lc.LightningCraft.MODID + ":crusher";
         }
     };
 

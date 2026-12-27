@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/mystic"
+  },
+  "result": {
+    "id": "lightningcraft:mystic_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lightningcraft:block/understone_brick_slab"
+    },
+    "type=top": {
+      "model": "lightningcraft:block/understone_brick_slab_top"
+    },
+    "type=double": {
+      "model": "lightningcraft:block/understone_bricks"
+    }
+  }
+}

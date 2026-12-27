@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lightningcraft:underwood_planks"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:underwood_slab",
+    "count": 6
+  }
+}

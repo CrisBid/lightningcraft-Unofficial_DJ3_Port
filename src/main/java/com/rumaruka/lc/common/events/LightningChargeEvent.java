@@ -58,7 +58,7 @@ public class LightningChargeEvent {
 
                     }
                 BlockState blockStateOn = lightning.getInBlockState();
-                if (blockStateOn.is(LCBlocks.INFUSER.get())) {
+                if (blockStateOn.is(LCBlocks.LIGHTNING_INFUSER.get())) {
                     int blockX = lightning.getBlockX();
                     int blockY = lightning.getBlockY();
                     int blockZ = lightning.getBlockZ();

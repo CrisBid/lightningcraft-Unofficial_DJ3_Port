@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lightningcraft:block/underwood_slab"
+    },
+    "type=top": {
+      "model": "lightningcraft:block/underwood_slab_top"
+    },
+    "type=double": {
+      "model": "lightningcraft:block/underwood_planks"
+    }
+  }
+}
