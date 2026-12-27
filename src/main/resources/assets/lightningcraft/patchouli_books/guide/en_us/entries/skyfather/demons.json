@@ -1,0 +1,22 @@
+{
+  "name": "Demons",
+  "icon": "lightningcraft:demon_soldier_spawn_egg",
+  "category": "lightningcraft:skyfather",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Skyfather Shard is useful, but the gods are taking notice of your mortal insolence. Demon Soldiers will now attack on sight."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If you were to kill these demons, legend has it you can use their blood to forge a portal to the Underworld..."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Perhaps even Skyfather stuff can be upgraded..."
+    }
+  ],
+  "advancement": "lightningcraft:skyfather",
+  "secret": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Something More?",
+  "icon": "lightningcraft:thunderstone",
+  "category": "lightningcraft:gear",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Your mind turns to electricium. \"Sure, it's great!\" you say, but at the same time, you wonder if there is a material that offers more..."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "What if... what if you were to infuse electricium... with thunderstone... and um... eyes of ender? Surely doing that wouldn't be taboo...!"
+    }
+  ]
+}

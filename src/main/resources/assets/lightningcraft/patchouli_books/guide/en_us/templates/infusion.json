@@ -1,0 +1,57 @@
+{
+  "processor": "com.rumaruka.lc.common.compat.patchouli.InfusionProcessor",
+  "components": [
+    {
+      "type": "patchouli:header",
+      "text": "#title",
+      "x": -1,
+      "y": -1
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#s0",
+      "x": 50,
+      "y": 22
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#s3",
+      "x": 28,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#center",
+      "x": 50,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#s1",
+      "x": 72,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#s2",
+      "x": 50,
+      "y": 66
+    },
+    {
+      "type": "patchouli:separator",
+      "y": 92
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#result",
+      "x": 50,
+      "y": 102
+    },
+    {
+      "type": "patchouli:text",
+      "text": "#cost",
+      "x": 0,
+      "y": 126
+    }
+  ]
+}

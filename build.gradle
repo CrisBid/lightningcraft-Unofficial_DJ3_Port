@@ -18,6 +18,10 @@ repositories {
         name = "Jared's maven" // JEI
         url = "https://maven.blamejared.com/"
     }
+    exclusiveContent { // Jade (fase 5b)
+        forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
 }
 
 base {
@@ -73,6 +77,21 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    // PORT (DJ3 1.21.1), fase 5b: Jade no lugar do Waila do original.
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    runtimeOnly "maven.modrinth:jade:${jade_version}"
+    // PORT (DJ3 1.21.1), fase 5d: o Lightning Guide é um livro do Patchouli.
+    // jar completo e não só a API: o GameTest confere o livro no BookRegistry interno
+    compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+    runtimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+
+    // PORT (DJ3 1.21.1), fase 5a: integração opcional com o port do Tinkers do DJ3. Os jars ficam em libs/
+    // (fora do git): libs/tconstruct.jar é o build de DJ3-ports/TinkersConstruct e libs/mantle.jar o Mantle da instância.
+    compileOnly files("libs/tconstruct.jar", "libs/mantle.jar")
+    // -PnoTinkers roda sem eles, para conferir que nada depende do Tinkers.
+    if (!project.hasProperty('noTinkers')) {
+        localRuntime files("libs/tconstruct.jar", "libs/mantle.jar")
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

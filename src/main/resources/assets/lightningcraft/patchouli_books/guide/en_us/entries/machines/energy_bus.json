@@ -1,0 +1,18 @@
+{
+  "name": "LE and FE",
+  "icon": "lightningcraft:rf_provider",
+  "category": "lightningcraft:machines",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:rf_provider",
+      "text": "The $(l)LE to RF Export Bus$() takes LE and converts it to Forge Energy (RF) so other mods' machines can make use of it. It transfers at a max rate of 1024 FE/tick, where 1 LE yields 50 FE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:rf_receiver",
+      "text": "The $(l)RF Lightning Generator$() takes Forge Energy and uses it to generate lightning strikes. It accepts up to 512 FE/tick, where 500 FE yields 1 LE. The cell below needs an air terminal."
+    }
+  ]
+}

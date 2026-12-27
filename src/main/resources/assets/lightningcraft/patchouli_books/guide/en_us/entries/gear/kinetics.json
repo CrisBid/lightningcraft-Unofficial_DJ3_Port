@@ -1,0 +1,21 @@
+{
+  "name": "Kinetics",
+  "icon": "lightningcraft:kinetic_sword",
+  "category": "lightningcraft:gear",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:kinetic_sword",
+      "text": "You've discovered an interesting new field of research. It seems that by crafting a golden tool or piece of armor with redstone and an electricium plate somewhat similarly to making a battery, the electrical properties of the gold can be brought out."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "By providing these kinetic devices with a mobile source of raw power - lightning, perhaps? - you have found that the item's abilities are amplified many times over: a kinetic sword being over twice as powerful as a golden one, for example. Tools mining many times faster. Armor giving you invincibility."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It seems that no feat is out of your reach now. You have even designed other trinkets that can use mobile LE to achieve neat functionalities, like the $(item)Item Magnet$() and the $(item)Golf Clubs$()."
+    }
+  ]
+}

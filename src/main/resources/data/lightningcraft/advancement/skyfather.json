@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "lightningcraft:skyfather_ingot"
+    },
+    "title": {
+      "translate": "advancements.lightningcraft.skyfather.title"
+    },
+    "description": {
+      "translate": "advancements.lightningcraft.skyfather.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "skyfather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lightningcraft:skyfather_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "skyfather"
+    ]
+  ],
+  "parent": "lightningcraft:root"
+}

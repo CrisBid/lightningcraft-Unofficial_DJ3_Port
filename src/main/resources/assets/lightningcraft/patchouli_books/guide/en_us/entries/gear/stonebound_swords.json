@@ -1,0 +1,13 @@
+{
+  "name": "Stonebound Swords",
+  "icon": "lightningcraft:blaze_sword",
+  "category": "lightningcraft:gear",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:blaze_sword",
+      "text": "Stone doesn't channel LE very well, but by forcing LE through it, you can bind materials to it. You've discovered that infusing stone swords with several materials could have some interesting effects..."
+    }
+  ]
+}

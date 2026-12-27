@@ -1,0 +1,15 @@
+{
+  "name": "Lightning Upgrades",
+  "icon": "lightningcraft:lightning_upgrade",
+  "category": "lightningcraft:skyfather",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_upgrade",
+      "text": "You can also make Lightning Upgrades by crafting a shard with four redstone, which will improve various machinery upon right-clicking."
+    }
+  ],
+  "advancement": "lightningcraft:skyfather",
+  "secret": true
+}

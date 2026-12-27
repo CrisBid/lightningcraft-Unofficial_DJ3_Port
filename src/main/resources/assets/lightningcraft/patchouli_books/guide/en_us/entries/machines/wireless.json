@@ -1,0 +1,18 @@
+{
+  "name": "Wireless Power",
+  "icon": "lightningcraft:le_transmitter_1",
+  "category": "lightningcraft:machines",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:le_transmitter_1",
+      "text": "Like Tesla, you've dreamt of wireless power. Today, you've discovered how to implement it. By creating a single transmitter from your core work area, you can add unlimited receivers nearby."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:wireless_marker",
+      "text": "To attune these receivers to the transmitter, you must craft a Tx/Rx tag, right click on the transmitter, then shift right-click on the receiver. These tags are reusable, and can be crafted back into an empty tag if you wish to mark a different transmitter location."
+    }
+  ]
+}

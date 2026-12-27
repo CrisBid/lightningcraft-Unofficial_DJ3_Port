@@ -24,3 +24,5 @@ runs
 run-data
 
 repo
+# jars de outros mods para a integração (fase 5a)
+libs/

@@ -1,0 +1,13 @@
+{
+  "name": "Lightning Furnace",
+  "icon": "lightningcraft:lightning_furnace",
+  "category": "lightningcraft:machines",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_furnace",
+      "text": "This is a furnace that uses LE instead of solid fuel to smelt items. A lightning furnace smelts items much quicker than a normal furnace, using one LE per 2 items burned."
+    }
+  ]
+}

@@ -182,6 +182,10 @@ public class LCItems {
     public static final GearSet MYSTIC = new GearSet("mystic", GearTier.MYSTIC, LCGear.MYSTIC, LCGear.MYSTIC_HAMMER,
             LCGear.MYSTIC_ARMOR, LCGear.MYSTIC_DURABILITY);
 
+    // ---- Fase 5d: Lightning Guide (livro Patchouli) ----
+    public static final DeferredItem<com.rumaruka.lc.common.items.LightningGuideItem> GUIDE = register("guide",
+            () -> new com.rumaruka.lc.common.items.LightningGuideItem(new Item.Properties()));
+
     /** Só usado como ícone (aba criativa e JEI). */
     public static final DeferredItem<com.rumaruka.lc.common.items.WirelessMarkerItem> WIRELESS_MARKER = register("wireless_marker",
             () -> new com.rumaruka.lc.common.items.WirelessMarkerItem(new Item.Properties()));
@@ -215,6 +219,7 @@ public class LCItems {
             list.add(new ItemStack(item.get()));
             if (item.get() instanceof BatteryItem battery) list.add(battery.charged());
         }
+        for (LCFluids.Molten m : LCFluids.ALL) list.add(new ItemStack(m.bucket.get()));
         return list;
     }
 }

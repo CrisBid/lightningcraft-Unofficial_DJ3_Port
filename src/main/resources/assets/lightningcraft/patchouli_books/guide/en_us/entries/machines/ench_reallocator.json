@@ -1,0 +1,18 @@
+{
+  "name": "Enchantment Reallocator",
+  "icon": "lightningcraft:ench_reallocator",
+  "category": "lightningcraft:machines",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:ench_reallocator",
+      "text": "This can pull enchantments from an item and stick them on another. You hypothesize about making such a machine, but you lack the mystical items to do so. Perhaps the answer lies in another realm..."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "By using various mystical items, you can finally make such a device.",
+      "advancement": "lightningcraft:underworld"
+    }
+  ]
+}

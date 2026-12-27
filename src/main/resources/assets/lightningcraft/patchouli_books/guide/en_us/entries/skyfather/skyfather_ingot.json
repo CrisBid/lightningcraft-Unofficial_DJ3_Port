@@ -1,0 +1,15 @@
+{
+  "name": "Skyfather",
+  "icon": "lightningcraft:skyfather_ingot",
+  "category": "lightningcraft:skyfather",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:skyfather_ingot",
+      "text": "Your intuition was right. The Skyfather ingot is powerful indeed. You can make divine tools and armor out of this new material. Tools made this way have special properties, while both tools and armor automatically repair themselves."
+    }
+  ],
+  "advancement": "lightningcraft:skyfather",
+  "secret": true
+}

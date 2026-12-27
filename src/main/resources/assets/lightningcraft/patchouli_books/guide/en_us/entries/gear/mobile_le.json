@@ -1,0 +1,18 @@
+{
+  "name": "Mobile LE",
+  "icon": "lightningcraft:battery_1",
+  "category": "lightningcraft:gear",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:battery_1",
+      "text": "Through your tinkering with electricium, you've discovered that, when combined with redstone, forms a primitive voltaic pile. By stabilizing this pile with iron rods and a comparator, you have managed to make a functional battery capable of storing a small amount of LE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:charging_plate",
+      "text": "You've learned that this battery can be charged from a lightning cell via a charging plate. Thus, when charged, this battery enables you to have a source of mobile LE when in your inventory. It may just come in handy!"
+    }
+  ]
+}

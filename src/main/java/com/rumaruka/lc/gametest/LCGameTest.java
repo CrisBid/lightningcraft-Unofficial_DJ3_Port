@@ -385,7 +385,7 @@ public class LCGameTest {
         realloc.inventory.setStackInSlot(0, net.minecraft.world.item.EnchantedBookItem.createForEnchantment(
                 new net.minecraft.world.item.enchantment.EnchantmentInstance(sharpness, 3)));
         realloc.inventory.setStackInSlot(1, new ItemStack(Items.BOOK));
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = mockPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.giveExperienceLevels(10);
         helper.assertTrue(realloc.handleButton(1, player), "botão recusado");
@@ -777,7 +777,7 @@ public class LCGameTest {
     /** Fora da Underworld o demônio não ataca sozinho; revida quem bate e larga o alvo com Demon Warding. */
     @GameTest(template = "dj3_box", timeoutTicks = 200)
     public static void demonSoldierTargets(GameTestHelper helper) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = mockPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1000, 4));
         player.moveTo(helper.absoluteVec(new Vec3(4.5, 1, 4.5)));
@@ -960,6 +960,155 @@ public class LCGameTest {
         }
         LightningCraft.logger.info("[DJ3 port] lugares das estruturas: {}", sb);
         helper.assertTrue(missing.isEmpty(), "sem lugar para " + missing + " — " + sb);
+        helper.succeed();
+    }
+    /**
+     * O {@code makeMockServerPlayerInLevel} do vanilla, mas com a conexão falsa configurada pelo NeoForge com todos os
+     * canais: sem isso, mods que mandam pacotes no login (Mantle, Jade) derrubam o teste.
+     */
+    private static net.minecraft.server.level.ServerPlayer mockPlayer(GameTestHelper helper) {
+        var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "test-mock-player"), false);
+        var level = helper.getLevel();
+        var player = new net.minecraft.server.level.ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation()) {
+            @Override
+            public boolean isSpectator() {
+                return false;
+            }
+
+            @Override
+            public boolean isCreative() {
+                return true;
+            }
+        };
+        var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
+        level.getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
+        return player;
+    }
+
+    // ---------------------------------------------------------------- fase 5a: metais fundidos e Tinkers
+
+    @GameTest(template = "dj3_empty")
+    public static void moltenFluids(GameTestHelper helper) {
+        for (String m : List.of("electricium", "skyfather", "mystic")) {
+            var fluid = BuiltInRegistries.FLUID.get(lcId("molten_" + m));
+            var flowing = BuiltInRegistries.FLUID.get(lcId("flowing_molten_" + m));
+            helper.assertTrue(fluid != net.minecraft.world.level.material.Fluids.EMPTY, "fluido ausente: molten_" + m);
+            var tag = net.minecraft.tags.TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "molten_" + m));
+            helper.assertTrue(fluid.is(tag) && flowing.is(tag), "fluido fora de c:molten_" + m);
+            var bucket = BuiltInRegistries.ITEM.get(lcId("molten_" + m + "_bucket"));
+            helper.assertTrue(bucket instanceof net.minecraft.world.item.BucketItem b && b.content == fluid, "balde errado: " + m);
+            helper.assertTrue(fluid.getFluidType().getTemperature() >= 800, "temperatura baixa: " + m);
+            // a fonte vira bloco líquido no mundo
+            BlockPos pos = new BlockPos(1, 2, 1);
+            helper.setBlock(pos, fluid.defaultFluidState().createLegacyBlock());
+            helper.assertTrue(helper.getLevel().getFluidState(helper.absolutePos(pos)).getType() == fluid, "bloco não guarda o fluido: " + m);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "dj3_empty")
+    public static void tinkersIntegration(GameTestHelper helper) {
+        boolean tinkers = net.neoforged.fml.ModList.get().isLoaded("tconstruct");
+        RecipeManager rm = helper.getLevel().getRecipeManager();
+        List<String> recipes = List.of("tconstruct/melting/mystic/ingot", "tconstruct/melting/electricium/block",
+                "tconstruct/casting/skyfather/ingot_gold_cast", "tconstruct/casting/mystic/block",
+                "tconstruct/materials/electricium/ingot", "tconstruct/materials/skyfather/casting");
+        for (String r : recipes)
+            helper.assertTrue(rm.byKey(lcId(r)).isPresent() == tinkers, "receita " + r + (tinkers ? " não carregou" : " carregou sem o Tinkers"));
+        if (tinkers) {
+            List<String> problems = com.rumaruka.lc.common.compat.tconstruct.LCTinkersChecks.check();
+            helper.assertTrue(problems.isEmpty(), String.join("; ", problems));
+        }
+        LightningCraft.logger.info("[DJ3 port] Tinkers {}: {} receitas conferidas", tinkers ? "presente" : "ausente", recipes.size());
+        helper.succeed();
+    }
+    // ---------------------------------------------------------------- fase 5b: Jade
+
+    @GameTest(template = "dj3_empty")
+    public static void jadeTooltip(GameTestHelper helper) {
+        helper.assertTrue(net.neoforged.fml.ModList.get().isLoaded("jade"), "Jade fora do runtime de teste");
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 1), 500.4);
+        var tag = new net.minecraft.nbt.CompoundTag();
+        helper.assertTrue(com.rumaruka.lc.common.compat.jade.JadeLC.writeData(tag, cell), "cell sem dados");
+        var lines = com.rumaruka.lc.common.compat.jade.JadeLC.lines(tag).stream().map(c -> c.getString()).toList();
+        String expected = String.format("Power: 500 / %.0f LE", cell.getMaxPower());
+        helper.assertTrue(lines.equals(List.of(expected)), "linhas da cell: " + lines);
+
+        helper.setBlock(new BlockPos(3, 1, 3), LCBlocks.LIGHTNING_FURNACE.get());
+        LightningFurnaceBE furnace = helper.getBlockEntity(new BlockPos(3, 1, 3));
+        furnace.applyUpgrade();
+        tag = new net.minecraft.nbt.CompoundTag();
+        com.rumaruka.lc.common.compat.jade.JadeLC.writeData(tag, furnace);
+        lines = com.rumaruka.lc.common.compat.jade.JadeLC.lines(tag).stream().map(c -> c.getString()).toList();
+        helper.assertTrue(lines.equals(List.of("(Upgraded)")), "linhas da furnace: " + lines);
+        helper.succeed();
+    }
+    // ---------------------------------------------------------------- fase 5d: Lightning Guide
+
+    /** As edições seguem os advancements; o livro e o índice de infusões carregam no Patchouli. */
+    @GameTest(template = "dj3_empty")
+    public static void lightningGuide(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(lcId("guide")).isPresent(), "sem receita do guia");
+        var root = server.getAdvancements().get(lcId("root"));
+        var sky = server.getAdvancements().get(com.rumaruka.lc.common.items.LightningGuideItem.SKYFATHER);
+        var under = server.getAdvancements().get(com.rumaruka.lc.common.items.LightningGuideItem.UNDERWORLD);
+        helper.assertTrue(root != null && sky != null && under != null, "advancements das edições não carregaram");
+
+        var player = mockPlayer(helper);
+        ItemStack guide = new ItemStack(LCItems.GUIDE.get());
+        int[] editions = new int[3];
+        editions[0] = com.rumaruka.lc.common.items.LightningGuideItem.edition(player);
+        for (String c : sky.value().criteria().keySet()) player.getAdvancements().award(sky, c);
+        editions[1] = com.rumaruka.lc.common.items.LightningGuideItem.edition(player);
+        com.rumaruka.lc.common.items.LightningGuideItem.applyEdition(guide, editions[1]);
+        var rarity1 = guide.getRarity();
+        for (String c : under.value().criteria().keySet()) player.getAdvancements().award(under, c);
+        editions[2] = com.rumaruka.lc.common.items.LightningGuideItem.edition(player);
+        com.rumaruka.lc.common.items.LightningGuideItem.applyEdition(guide, editions[2]);
+        helper.assertTrue(java.util.Arrays.equals(editions, new int[]{0, 1, 2}), "edições: " + java.util.Arrays.toString(editions));
+        helper.assertTrue(rarity1 == net.minecraft.world.item.Rarity.UNCOMMON && guide.getRarity() == net.minecraft.world.item.Rarity.RARE
+                && guide.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA).value() == 2, "item não mudou de edição");
+        player.discard();
+
+        helper.assertTrue(net.neoforged.fml.ModList.get().isLoaded("patchouli"), "Patchouli fora do runtime de teste");
+        helper.assertTrue(com.rumaruka.lc.common.compat.patchouli.LCPatchouli.bookRegistered(), "livro lightningcraft:guide não registrado");
+        // o processador do índice lê cada receita de infusão
+        List<String> bad = new ArrayList<>();
+        for (var holder : helper.getLevel().getRecipeManager().getAllRecipesFor(LCRecipes.INFUSION_TYPE.get())) {
+            var proc = new com.rumaruka.lc.common.compat.patchouli.InfusionProcessor();
+            String id = holder.id().toString();
+            proc.setup(helper.getLevel(), new vazkii.patchouli.api.IVariableProvider() {
+                @Override
+                public vazkii.patchouli.api.IVariable get(String key, net.minecraft.core.HolderLookup.Provider registries) {
+                    return vazkii.patchouli.api.IVariable.wrap(id);
+                }
+
+                @Override
+                public boolean has(String key) {
+                    return key.equals("recipe");
+                }
+            });
+            if (proc.recipe() == null || proc.process(helper.getLevel(), "cost").asString().isEmpty()) {
+                bad.add(id);
+                continue;
+            }
+            // como o cliente faz ao montar a página: cada variável de item precisa virar ItemStack[]
+            try {
+                for (String key : List.of("center", "s0", "s1", "s2", "s3", "result")) {
+                    ItemStack[] stacks = proc.process(helper.getLevel(), key).as(ItemStack[].class);
+                    boolean filled = stacks.length > 0 && !stacks[0].isEmpty();
+                    boolean expectFilled = !key.startsWith("s") || key.charAt(1) - '0' < proc.recipe().surrounding().size();
+                    if (filled != expectFilled) bad.add(id + " " + key);
+                }
+            } catch (RuntimeException e) {
+                bad.add(id + " (" + e + ")");
+            }
+        }
+        helper.assertTrue(bad.isEmpty(), "índice falhou em " + bad);
         helper.succeed();
     }
 }

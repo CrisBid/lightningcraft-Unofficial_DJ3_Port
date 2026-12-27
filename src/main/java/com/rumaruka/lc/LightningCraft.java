@@ -45,6 +45,8 @@ public class LightningCraft {
         LCTiles.setup(bus);
         LCRecipes.setup(bus);
         LCItems.setup(bus);
+        LCFluids.setup(bus);
+        if (net.neoforged.fml.ModList.get().isLoaded("tconstruct")) com.rumaruka.lc.common.compat.tconstruct.LCTinkers.setup(bus);
         LCGear.setup(bus);
         LCEffects.setup(bus);
         LCEntity.setup(bus);

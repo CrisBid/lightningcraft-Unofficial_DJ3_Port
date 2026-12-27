@@ -1,0 +1,22 @@
+{
+  "name": "Demon Warding",
+  "icon": "lightningcraft:demon_blood",
+  "category": "lightningcraft:underworld",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Demons have been attacking you on sight for some time now. Well, you've made a potion that can do away with that. By infusing a mundane potion with 2 demon blood and 2 golden carrots, you've crafted a brew that keeps these demons at bay."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If they're already chasing you down, it won't stop them, however, and it won't stop them from attacking you when you strike them. But it certainly is better than being attacked for like, no reason."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This potion can be brewed into splash and lingering varieties, as well as be used to make tipped arrows. Demons probably won't like being under the demon warding effect..."
+    }
+  ],
+  "advancement": "lightningcraft:underworld",
+  "secret": true
+}

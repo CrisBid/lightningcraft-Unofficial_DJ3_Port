@@ -1,0 +1,13 @@
+{
+  "name": "Air Terminals",
+  "icon": "lightningcraft:iron_air_terminal",
+  "category": "lightningcraft:machines",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:iron_air_terminal",
+      "text": "Also known as lightning rods. They act as preferential paths for lightning to take when it strikes the ground. Used to charge lightning cells and use LE."
+    }
+  ]
+}

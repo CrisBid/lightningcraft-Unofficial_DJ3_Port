@@ -1,0 +1,15 @@
+{
+  "name": "Mobs",
+  "icon": "lightningcraft:underpowder",
+  "category": "lightningcraft:underworld",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:underpowder",
+      "text": "Aside from the demons and previously mentioned mobs, Deadly Undercreeps and Underghasts also roam the dark expanses of the Underworld. They will drop Underpowder when killed, which can then be used to make extremely powerful TNT."
+    }
+  ],
+  "advancement": "lightningcraft:underworld",
+  "secret": true
+}

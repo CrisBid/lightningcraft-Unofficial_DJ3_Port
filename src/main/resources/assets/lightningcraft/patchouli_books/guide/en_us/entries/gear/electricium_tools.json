@@ -1,0 +1,13 @@
+{
+  "name": "Electricium Tools",
+  "icon": "lightningcraft:electricium_pickaxe",
+  "category": "lightningcraft:gear",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:electricium_pickaxe",
+      "text": "These tools are stronger, mine faster, and are more enchantable than vanilla tools, but are quite a bit more expensive to make. Made with electricium rods and ingots."
+    }
+  ]
+}

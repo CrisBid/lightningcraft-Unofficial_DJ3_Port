@@ -1,0 +1,13 @@
+{
+  "name": "Lightning Crusher",
+  "icon": "lightningcraft:lightning_crusher",
+  "category": "lightningcraft:machines",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_crusher",
+      "text": "This is a machine that pulverizes items. With it, you can crush gravel into sand, ores to powder, and much more! Great for ore processing and a handy tool in general."
+    }
+  ]
+}

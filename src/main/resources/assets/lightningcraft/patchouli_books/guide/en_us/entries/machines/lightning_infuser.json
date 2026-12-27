@@ -1,0 +1,13 @@
+{
+  "name": "Lightning Infusion Table",
+  "icon": "lightningcraft:lightning_infuser",
+  "category": "lightningcraft:machines",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_infuser",
+      "text": "The mighty Lightning Infusion Table takes the idea of using LE to create items to the next level. An item in the center slot gets infused with items in the outer slots along with some LE."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Structures",
+  "icon": "lightningcraft:cannon_core",
+  "category": "lightningcraft:underworld",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There are a few naturally generated structures that exist in this evil dimension."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "These seemingly serene temples spawn on the bottom ocean of the Underworld.",
+      "title": "Water Temples"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:guards_bone",
+      "text": "These monolithic structures, found at nearly any height, are home to the Skeletal Guards. The top rooms have untold treasures. The guards drop their bones, which can be used to create high tier items.",
+      "title": "Underworld Towers"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:ichor",
+      "text": "These garrisons spawn on the top of the Underworld, with cannons aimed at anyone foolish enough to attempt to breach their walls. However, these structures also contain divine treasures, including the legendary Ichor.",
+      "title": "Stalactite Ramparts"
+    }
+  ],
+  "advancement": "lightningcraft:underworld",
+  "secret": true
+}

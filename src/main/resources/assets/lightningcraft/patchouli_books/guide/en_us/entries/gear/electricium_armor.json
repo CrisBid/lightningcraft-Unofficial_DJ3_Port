@@ -1,0 +1,13 @@
+{
+  "name": "Electricium Armor",
+  "icon": "lightningcraft:electricium_helmet",
+  "category": "lightningcraft:gear",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:electricium_helmet",
+      "text": "Offers slightly more protection than diamond armor and is more durable. Has latent electrical properties that can be brought out by the Electrostatic Aura enchantment."
+    }
+  ]
+}

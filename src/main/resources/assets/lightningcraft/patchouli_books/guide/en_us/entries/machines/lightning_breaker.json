@@ -1,0 +1,13 @@
+{
+  "name": "Lightning Block Breaker",
+  "icon": "lightningcraft:lightning_breaker",
+  "category": "lightningcraft:machines",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_breaker",
+      "text": "This machine simply uses LE to break the block directly in front of it. The breaker is placed in the same manner as pistons."
+    }
+  ]
+}

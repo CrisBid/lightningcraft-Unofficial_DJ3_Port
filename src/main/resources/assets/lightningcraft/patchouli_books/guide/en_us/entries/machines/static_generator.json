@@ -1,0 +1,13 @@
+{
+  "name": "Electrostatic Generator",
+  "icon": "lightningcraft:static_generator",
+  "category": "lightningcraft:machines",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:static_generator",
+      "text": "This gives you a method of generating lightning, and by extension, LE by using blocks to generate a charge. When the charge is full (100C), lightning will strike. It does need a small amount of LE to run, though."
+    }
+  ]
+}

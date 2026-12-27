@@ -1,0 +1,14 @@
+{
+  "name": "The Underworld",
+  "icon": "lightningcraft:demonstone",
+  "category": "lightningcraft:underworld",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You've made your portal to the Underworld. What you see is a vast, dark, and damp cavern filled with spiders, demons, and more. It seems that it is so dark that night vision completely fails."
+    }
+  ],
+  "advancement": "lightningcraft:underworld",
+  "secret": true
+}

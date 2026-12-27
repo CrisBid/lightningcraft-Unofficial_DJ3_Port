@@ -1,0 +1,13 @@
+{
+  "name": "Other Useful Items",
+  "icon": "lightningcraft:lightning_infuser",
+  "category": "lightningcraft:materials",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There are many useful things you can make with infusion, like diamonds from coal or sponges from wool and slimeballs. All infusion recipes can be found in the JEI and the $(l:lightningcraft:index/infusions)index$(/l).",
+      "title": "Other Useful Items"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "lightningcraft:guide"
+    },
+    "title": {
+      "translate": "advancements.lightningcraft.root.title"
+    },
+    "description": {
+      "translate": "advancements.lightningcraft.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "lightningcraft:textures/block/thunderstone.png"
+  },
+  "criteria": {
+    "electricium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lightningcraft:electricium_ingot"
+          }
+        ]
+      }
+    },
+    "guide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lightningcraft:guide"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "electricium",
+      "guide"
+    ]
+  ]
+}

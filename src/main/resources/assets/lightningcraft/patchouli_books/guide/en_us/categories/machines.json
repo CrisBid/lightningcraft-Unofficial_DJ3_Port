@@ -1,0 +1,6 @@
+{
+  "name": "Machinery",
+  "description": "The specialized machines that harness raw lightning, and the Lightning Energy (LE) it leaves behind.",
+  "icon": "lightningcraft:lightning_furnace",
+  "sortnum": 1
+}

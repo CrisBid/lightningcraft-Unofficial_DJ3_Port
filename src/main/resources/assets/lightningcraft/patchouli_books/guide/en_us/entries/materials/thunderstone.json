@@ -1,0 +1,13 @@
+{
+  "name": "Thunderstone",
+  "icon": "lightningcraft:thunderstone",
+  "category": "lightningcraft:materials",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:thunderstone",
+      "text": "A mysterious dense stone birthed from the depths of the earth. It seems to have semi-liquid properties and resist wear and tear. Four can be made with 4 cobblestone, 4 quartz, and a block of obsidian."
+    }
+  ]
+}

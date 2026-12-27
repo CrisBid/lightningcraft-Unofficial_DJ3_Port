@@ -1,0 +1,13 @@
+{
+  "name": "Lightning Miner",
+  "icon": "lightningcraft:lightning_miner",
+  "category": "lightningcraft:machines",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_miner",
+      "text": "This useful machine will mine blocks in its area. It has 6 modes of operation: 1x1 tunnel, 3x3 tunnel, ores only, logs only, slot matching, and all blocks. The default range is a 16x16x16 cube in front of it, but it can be upgraded to 24x24x24."
+    }
+  ]
+}

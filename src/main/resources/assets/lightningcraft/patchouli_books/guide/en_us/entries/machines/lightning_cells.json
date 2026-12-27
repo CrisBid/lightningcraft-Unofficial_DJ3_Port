@@ -1,0 +1,13 @@
+{
+  "name": "Lightning Cells",
+  "icon": "lightningcraft:lightning_cell",
+  "category": "lightningcraft:machines",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:lightning_cell",
+      "text": "These store energy from lightning strikes, also known as $(l)Lightning Energy$() (LE). To store the energy of a strike, an air terminal needs to be directly above the lightning cell."
+    }
+  ]
+}

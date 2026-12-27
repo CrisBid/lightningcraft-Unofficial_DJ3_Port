@@ -1,0 +1,14 @@
+{
+  "name": "Molten Metals",
+  "icon": "lightningcraft:molten_electricium_bucket",
+  "category": "lightningcraft:materials",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Electricium, Skyfather and Mystic can be melted in the smeltery and cast into ingots, nuggets, plates and blocks. They also make tool heads, handles and bindings:$(br2)$(li)$(l)Electricium$(): Charged$(li)$(l)Skyfather$(): Charged II, Autosmelt$(li)$(l)Mystic$(): Charged II, Autosmelt, Auto-Repair$(br2)$(l)Charged$() tools sometimes strike their target with lightning; sneak to hold it back.",
+      "title": "Tinkers' Construct"
+    }
+  ],
+  "flag": "mod:tconstruct"
+}

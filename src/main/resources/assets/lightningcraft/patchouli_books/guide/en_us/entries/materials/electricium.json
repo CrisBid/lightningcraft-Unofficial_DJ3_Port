@@ -1,0 +1,13 @@
+{
+  "name": "Electricium",
+  "icon": "lightningcraft:electricium_ingot",
+  "category": "lightningcraft:materials",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:electricium_ingot",
+      "text": "Iron and gold are nice, but you've discovered a way to create a metal better than each of them. Electricium has impressive electrical properties, too. Can be made by infusing iron with gold, diamond and LE or by striking them with lightning."
+    }
+  ]
+}

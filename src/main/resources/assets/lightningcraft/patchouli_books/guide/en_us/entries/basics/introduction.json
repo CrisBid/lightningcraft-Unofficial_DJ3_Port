@@ -1,0 +1,16 @@
+{
+  "name": "A Guide to the World of Lightning",
+  "icon": "lightningcraft:guide",
+  "category": "lightningcraft:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It is said only the very brave or the very stupid mess with one of the most dangerous forces of nature.$(br2)For one to harness such raw power, one would need very specialized tools and machines."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lucky for you, you've discovered how to build these machines.$(br2)As you learn more, this guide will learn with you: forge a $(4)Skyfather$() ingot, or set foot in the $(3)Underworld$(), and new chapters will appear."
+    }
+  ]
+}

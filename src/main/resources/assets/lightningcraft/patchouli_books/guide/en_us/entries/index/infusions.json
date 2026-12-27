@@ -1,0 +1,177 @@
+{
+  "name": "Infusion Recipes",
+  "icon": "lightningcraft:lightning_infuser",
+  "category": "lightningcraft:index",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Here you can see all of the infusion recipes that you can make. The item in the middle is infused with the items around it, using the LE shown.",
+      "title": "Index"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/blaze_sword"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/bookshelf"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/clay"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/dead_bush"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/demon_warding_potion"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/demonstone"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/diamond"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/divine_underpowder"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/electricium_block"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/electricium_ingot"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/emerald"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/empowered_underpowder"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/ender_sword"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/ensorcelled_core"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/feather_sword"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/ice_sword"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/lava_bucket"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/long_demon_warding_potion"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mossy_cobblestone"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_axe"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_boots"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_chestplate"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_hammer"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_helmet"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_hoe"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_ingot"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_leggings"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_pickaxe"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_shovel"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/mystic_sword"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/nether_bricks"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/nether_wart"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/netherrack"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/packed_ice"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/quartz"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/skyfather_ingot"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/soul_sword"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/sponge"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/underworld_charge"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/underworld_charge_from_underpowder"
+    },
+    {
+      "type": "lightningcraft:infusion",
+      "recipe": "lightningcraft:infusion/zombie_sword"
+    }
+  ]
+}

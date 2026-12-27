@@ -1,0 +1,12 @@
+{
+  "name": "item.lightningcraft.guide",
+  "landing_text": "lightningcraft.guide.landing",
+  "subtitle": "lightningcraft.guide.subtitle",
+  "use_resource_pack": true,
+  "i18n": true,
+  "dont_generate_book": true,
+  "custom_book_item": "lightningcraft:guide",
+  "book_texture": "patchouli:textures/gui/book_blue.png",
+  "show_progress": false,
+  "version": 1
+}

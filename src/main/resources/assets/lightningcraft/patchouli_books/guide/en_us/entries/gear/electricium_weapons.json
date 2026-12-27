@@ -1,0 +1,13 @@
+{
+  "name": "Electricium Weapons",
+  "icon": "lightningcraft:electricium_hammer",
+  "category": "lightningcraft:gear",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "lightningcraft:electricium_hammer",
+      "text": "These weapons are quite powerful indeed. The sword and hammer have 9 and 10 attack damage respectively, and have latent electrical properties that can be brought out by the Hand of Thor enchantment."
+    }
+  ]
+}
