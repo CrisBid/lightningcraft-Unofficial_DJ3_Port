@@ -1,29 +1,20 @@
 package com.rumaruka.lc.misc;
 
-
 import com.rumaruka.lc.LightningCraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec2;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.List;
 import java.util.ServiceLoader;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class LCUtils {
     private static final String TAG_LE = "le_energy";
-
 
     public static String getTag() {
         return TAG_LE;
@@ -38,42 +29,9 @@ public class LCUtils {
         }
     }
 
-    public static void damageStack(int damage, @Nonnull ItemStack stack, LivingEntity user, EquipmentSlot slot) {
-        if (!stack.isEmpty()) {
-            stack.hurtAndBreak(damage, user, slot);
-
-
-        }
-    }
-
-    public static String printLighting() {
-        return "⚡";
-    }
-
     public static ResourceLocation rl(String path) {
         return ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, path);
     }
-
-
-    public static boolean isSecondGone(Level level, long second) {
-
-        return level.nextSubTickCount() % (20 * second) == 0;
-    }
-
-    public static int getMaxEnergyTools() {
-
-        return 1_000_000;
-
-    }
-
-    public static int getMaxMachineLE() {
-
-        return 1_000_000;
-
-    }
-
-
-
 
     public static Vec2 rotatePointAbout(Vec2 in, Vec2 about, double degrees) {
         double rad = degrees * Math.PI / 180.0;

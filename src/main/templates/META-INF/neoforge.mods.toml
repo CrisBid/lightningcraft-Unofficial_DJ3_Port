@@ -38,7 +38,7 @@ displayName="${mod_name} - ${minecraft_version} [Unofficial - DJ3 Port]" #mandat
 #logoFile="examplemod.png" #optional
 
 # A text field displayed in the mod UI
-#credits="" #optional
+credits="SBlectric (original LightningCraft, MIT), Rumaruka (1.21.1 base)" #optional
 
 # A text field displayed in the mod UI
 authors="${mod_authors}" #optional
@@ -97,3 +97,29 @@ description='''${mod_description}'''
 #config="mixins.lc.json"
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"
+
+# PORT (DJ3 1.21.1): integrações opcionais. Só a ordem de carga e a faixa de versão; o mod funciona sem elas.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="[15,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="patchouli"
+    type="optional"
+    versionRange="[1.21.1-92,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="tconstruct"
+    type="optional"
+    versionRange="*"
+    ordering="NONE"
+    side="BOTH"

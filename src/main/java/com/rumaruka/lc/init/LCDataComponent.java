@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 import static com.rumaruka.lc.LightningCraft.MODID;
 
 public class LCDataComponent {
-    private static final DeferredRegister.DataComponents DATA_COMPONENT = DeferredRegister.createDataComponents( MODID);
+    private static final DeferredRegister.DataComponents DATA_COMPONENT = DeferredRegister.createDataComponents(net.minecraft.core.registries.Registries.DATA_COMPONENT_TYPE, MODID);
 
     /** PORT (DJ3 1.21.1): posição do transmissor marcada no Tx/Rx Link Tag (o hasMark/txX/txY/txZ do original). */
     public static final Supplier<DataComponentType<net.minecraft.core.BlockPos>> LINKED_TRANSMITTER = DATA_COMPONENT.registerComponentType(

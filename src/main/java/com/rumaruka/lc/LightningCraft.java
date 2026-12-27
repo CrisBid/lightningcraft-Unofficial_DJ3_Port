@@ -37,7 +37,6 @@ public class LightningCraft {
 
         }
 
-        LCAttachmentTypes.setup(bus);
         LCDataComponent.setup(bus);
 
 

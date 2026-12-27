@@ -119,6 +119,7 @@ neoForge.ideSyncTask generateModMetadata
 // PORT (DJ3 1.21.1): nome padrão dos mods portados para o DJ3
 tasks.named('jar', Jar).configure {
     archiveFileName = "LightningCraft - ${minecraft_version} [Unofficial - DJ3 Port].jar"
+    from('LICENSE') // a MIT do original exige levar o aviso de copyright junto
 }
 
 tasks.withType(JavaCompile).configureEach {
