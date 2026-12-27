@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/orientable_vertical",
+  "textures": {
+    "front": "lightningcraft:block/lightning_miner_front",
+    "side": "lightningcraft:block/lightning_miner_side"
+  }
+}

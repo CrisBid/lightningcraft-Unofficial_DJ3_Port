@@ -20,6 +20,11 @@ public class LCDataComponent {
     public static final Supplier<DataComponentType<Integer>> LE_ENERGY =  DATA_COMPONENT.registerComponentType(
             "le_energy", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
     );
+    /** PORT (DJ3 1.21.1): posição do transmissor marcada no Tx/Rx Link Tag (o hasMark/txX/txY/txZ do original). */
+    public static final Supplier<DataComponentType<net.minecraft.core.BlockPos>> LINKED_TRANSMITTER = DATA_COMPONENT.registerComponentType(
+            "linked_transmitter", builder -> builder.persistent(net.minecraft.core.BlockPos.CODEC).networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC)
+    );
+
     public static void setup(IEventBus bus) {
         DATA_COMPONENT.register(bus);
     }

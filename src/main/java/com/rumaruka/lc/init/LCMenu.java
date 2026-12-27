@@ -28,4 +28,16 @@ public class LCMenu {
             () -> IMenuTypeExtension.create((id, inv, buf) -> LightningMachineMenu.client(MachineLayout.CRUSHER, id, inv, buf)));
     public static final DeferredHolder<MenuType<?>, MenuType<LightningMachineMenu>> LIGHTNING_INFUSER = CONTAINERS.register("lightning_infuser",
             () -> IMenuTypeExtension.create((id, inv, buf) -> LightningMachineMenu.client(MachineLayout.INFUSER, id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<LightningMachineMenu>> STATIC_GENERATOR = CONTAINERS.register("static_generator",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> LightningMachineMenu.client(MachineLayout.STATIC_GENERATOR, id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<LightningMachineMenu>> LIGHTNING_MINER = CONTAINERS.register("lightning_miner",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> LightningMachineMenu.client(MachineLayout.MINER, id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<LightningMachineMenu>> ENCH_REALLOCATOR = CONTAINERS.register("ench_reallocator",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> LightningMachineMenu.client(MachineLayout.REALLOCATOR, id, inv, buf)));
+    public static final DeferredHolder<MenuType<?>, MenuType<com.rumaruka.lc.common.menu.LCInfoMenu>> WIRELESS_RECEIVER = CONTAINERS.register("wireless_receiver",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> com.rumaruka.lc.common.menu.LCInfoMenu.receiverClient(id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<com.rumaruka.lc.common.menu.LCInfoMenu>> RF_PROVIDER = CONTAINERS.register("rf_provider",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> com.rumaruka.lc.common.menu.LCInfoMenu.energyClient(true, id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<com.rumaruka.lc.common.menu.LCInfoMenu>> RF_RECEIVER = CONTAINERS.register("rf_receiver",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> com.rumaruka.lc.common.menu.LCInfoMenu.energyClient(false, id, inv)));
 }

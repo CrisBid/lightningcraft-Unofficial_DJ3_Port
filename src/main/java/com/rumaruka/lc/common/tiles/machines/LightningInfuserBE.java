@@ -94,8 +94,8 @@ public class LightningInfuserBE extends LightningMachineBE {
     }
 
     @Override
-    protected int extraData() {
-        return infusionCost;
+    protected int extraData(int index) {
+        return index == 0 ? infusionCost : 0;
     }
 
     @Override

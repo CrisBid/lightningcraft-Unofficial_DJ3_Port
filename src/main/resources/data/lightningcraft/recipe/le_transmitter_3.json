@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "XOX",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/electricium"
+    },
+    "X": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "O": {
+      "item": "lightningcraft:le_transmitter_2"
+    },
+    "T": {
+      "item": "lightningcraft:mystic_air_terminal"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:le_transmitter_3"
+  }
+}

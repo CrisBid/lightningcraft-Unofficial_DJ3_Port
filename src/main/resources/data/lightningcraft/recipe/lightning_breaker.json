@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XCX",
+    "GAG",
+    "XIX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "I": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "A": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_breaker"
+  }
+}

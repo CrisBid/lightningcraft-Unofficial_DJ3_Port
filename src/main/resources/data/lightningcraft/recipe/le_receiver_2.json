@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "XOX",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "X": {
+      "tag": "c:rods/gold"
+    },
+    "O": {
+      "item": "lightningcraft:le_receiver_1"
+    },
+    "T": {
+      "item": "lightningcraft:skyfather_air_terminal"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:le_receiver_2"
+  }
+}

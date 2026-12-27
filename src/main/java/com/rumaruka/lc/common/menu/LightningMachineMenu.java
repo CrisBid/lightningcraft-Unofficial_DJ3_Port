@@ -28,7 +28,7 @@ public class LightningMachineMenu extends LCMenuBase {
         this.machineSlots = layout.slotCount();
         for (int i = 0; i < layout.slotCount(); i++) {
             int[] p = layout.slots[i];
-            if (i == layout.outputSlot()) {
+            if (i == layout.outputSlot) {
                 addSlot(new SlotItemHandler(items, i, p[0], p[1]) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
@@ -56,6 +56,9 @@ public class LightningMachineMenu extends LCMenuBase {
             case FURNACE -> LCMenu.LIGHTNING_FURNACE.get();
             case CRUSHER -> LCMenu.LIGHTNING_CRUSHER.get();
             case INFUSER -> LCMenu.LIGHTNING_INFUSER.get();
+            case STATIC_GENERATOR -> LCMenu.STATIC_GENERATOR.get();
+            case MINER -> LCMenu.LIGHTNING_MINER.get();
+            case REALLOCATOR -> LCMenu.ENCH_REALLOCATOR.get();
         };
     }
 
@@ -81,7 +84,18 @@ public class LightningMachineMenu extends LCMenuBase {
     }
 
     public int extra() {
-        return data.get(DATA_EXTRA) & 0xFFFF;
+        return extra(0);
+    }
+
+    /** Extra sem sinal (0 a 65535). */
+    public int extra(int index) {
+        return data.get(DATA_EXTRA + index) & 0xFFFF;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        return tile instanceof LightningMachineBE machine && player instanceof net.minecraft.server.level.ServerPlayer sp
+                && machine.handleButton(id, sp);
     }
 
     /** Eficiência da ligação (1 encostado na cell, menos pelos receptores); negativa sem cell. */

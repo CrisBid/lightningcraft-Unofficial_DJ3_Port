@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "CAC",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "A": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    },
+    "C": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:rf_receiver"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "CAC",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/electricium"
+    },
+    "A": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    },
+    "C": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:rf_provider"
+  }
+}

@@ -42,6 +42,11 @@ public abstract class LightningMachineBE extends LightningUserBE implements Menu
             public boolean isItemValid(int slot, ItemStack stack) {
                 return LightningMachineBE.this.isItemValid(slot, stack);
             }
+
+            @Override
+            public int getSlotLimit(int slot) {
+                return LightningMachineBE.this.slotLimit(slot);
+            }
         };
     }
 
@@ -51,8 +56,27 @@ public abstract class LightningMachineBE extends LightningUserBE implements Menu
     /** Slots que aceitam itens (inclusive de funis). */
     protected abstract boolean isItemValid(int slot, ItemStack stack);
 
-    /** Slot de saída, que só sai. */
+    /** Slot de saída, que só sai; -1 se a máquina não tem saída. */
     protected abstract int outputSlot();
+
+    /** Slots que funis e canos podem esvaziar. */
+    protected boolean canExtractSlot(int slot) {
+        return slot == outputSlot();
+    }
+
+    protected int slotLimit(int slot) {
+        return 64;
+    }
+
+    /** Se o Lightning Upgrade faz a máquina rodar duas vezes por tick (o Miner usa o upgrade para o alcance). */
+    protected boolean upgradeDoublesSpeed() {
+        return true;
+    }
+
+    /** Botões da tela (clickMenuButton). */
+    public boolean handleButton(int id, net.minecraft.server.level.ServerPlayer player) {
+        return false;
+    }
 
     /** Slots de entrada vistos por cada lado, para funis e canos. */
     protected abstract int[] slotsForFace(@Nullable Direction side);
@@ -61,14 +85,14 @@ public abstract class LightningMachineBE extends LightningUserBE implements Menu
         return burnTime > 0;
     }
 
-    /** Valor extra para a tela (por exemplo o custo da infusão). */
-    protected int extraData() {
+    /** Valores extras para a tela (por exemplo o custo da infusão), índices 0 a 2. */
+    protected int extraData(int index) {
         return 0;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, LightningMachineBE machine) {
         boolean save = machine.tickOnce();
-        if (machine.upgraded) save |= machine.tickOnce();
+        if (machine.upgraded && machine.upgradeDoublesSpeed()) save |= machine.tickOnce();
         if (save) machine.setChanged();
     }
 
@@ -130,13 +154,13 @@ public abstract class LightningMachineBE extends LightningUserBE implements Menu
 
             @Override
             public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                if (slots[slot] == out) return stack;
+                if (slots[slot] == out || !inventory.isItemValid(slots[slot], stack)) return stack;
                 return inventory.insertItem(slots[slot], stack, simulate);
             }
 
             @Override
             public ItemStack extractItem(int slot, int amount, boolean simulate) {
-                if (slots[slot] != out) return ItemStack.EMPTY;
+                if (!canExtractSlot(slots[slot])) return ItemStack.EMPTY;
                 return inventory.extractItem(slots[slot], amount, simulate);
             }
 
@@ -194,7 +218,7 @@ public abstract class LightningMachineBE extends LightningUserBE implements Menu
 
     // ---- Tela ----
     public static final int DATA_BURN = 0, DATA_CURRENT_BURN = 1, DATA_COOK = 2, DATA_POWER_LO = 3, DATA_POWER_HI = 4,
-            DATA_MAX_LO = 5, DATA_MAX_HI = 6, DATA_EXTRA = 7, DATA_EFF = 8, DATA_COUNT = 9;
+            DATA_MAX_LO = 5, DATA_MAX_HI = 6, DATA_EXTRA = 7, DATA_EFF = 10, DATA_COUNT = 11;
 
     public final ContainerData data = new ContainerData() {
         @Override
@@ -205,7 +229,7 @@ public abstract class LightningMachineBE extends LightningUserBE implements Menu
                 case DATA_COOK -> cookTime;
                 case DATA_POWER_LO, DATA_POWER_HI -> LEData.half((int) Math.round(cellPower * 10), index - DATA_POWER_LO);
                 case DATA_MAX_LO, DATA_MAX_HI -> LEData.half((int) maxPower, index - DATA_MAX_LO);
-                case DATA_EXTRA -> extraData();
+                case DATA_EXTRA, DATA_EXTRA + 1, DATA_EXTRA + 2 -> extraData(index - DATA_EXTRA);
                 case DATA_EFF -> (int) Math.round(getEfficiency() * 1000);
                 default -> 0;
             };

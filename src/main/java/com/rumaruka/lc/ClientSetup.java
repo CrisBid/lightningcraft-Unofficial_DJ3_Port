@@ -22,6 +22,12 @@ public class ClientSetup {
         event.register(LCMenu.LIGHTNING_FURNACE.get(), LightningMachineScreen::new);
         event.register(LCMenu.LIGHTNING_CRUSHER.get(), LightningMachineScreen::new);
         event.register(LCMenu.LIGHTNING_INFUSER.get(), LightningMachineScreen::new);
+        event.register(LCMenu.STATIC_GENERATOR.get(), LightningMachineScreen::new);
+        event.register(LCMenu.LIGHTNING_MINER.get(), LightningMachineScreen::new);
+        event.register(LCMenu.ENCH_REALLOCATOR.get(), LightningMachineScreen::new);
+        event.register(LCMenu.WIRELESS_RECEIVER.get(), com.rumaruka.lc.common.screen.LCInfoScreen::new);
+        event.register(LCMenu.RF_PROVIDER.get(), com.rumaruka.lc.common.screen.LCInfoScreen::new);
+        event.register(LCMenu.RF_RECEIVER.get(), com.rumaruka.lc.common.screen.LCInfoScreen::new);
     }
 
     @SubscribeEvent

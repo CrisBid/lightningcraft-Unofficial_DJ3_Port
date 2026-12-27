@@ -132,10 +132,14 @@ public class LCBlocks {
             new ColorRGBA(0x2b1f1f), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1f).sound(SoundType.SAND)));
 
     // ---- Energia LE (fase 2) ----
-    private static BlockBehaviour.Properties machine(boolean glows) {
+    private static BlockBehaviour.Properties machine(int light) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
                 .requiresCorrectToolForDrops().strength(3.5f, 15f);
-        return glows ? p.lightLevel(st -> st.getValue(LightningMachineBlock.ACTIVE) ? 13 : 0) : p;
+        return light > 0 ? p.lightLevel(st -> st.getValue(LightningMachineBlock.ACTIVE) ? light : 0) : p;
+    }
+
+    private static BlockBehaviour.Properties machine(boolean glows) {
+        return machine(glows ? 13 : 0);
     }
 
     public static final List<DeferredBlock<LightningCellBlock>> CELLS = new ArrayList<>();
@@ -165,4 +169,38 @@ public class LCBlocks {
             machine(true), LCTiles.LIGHTNING_CRUSHER, LightningCrusherBE::new));
     public static final DeferredBlock<LightningMachineBlock> LIGHTNING_INFUSER = register("lightning_infuser", () -> new LightningMachineBlock(
             machine(false), LCTiles.LIGHTNING_INFUSER, LightningInfuserBE::new));
+
+    // ---- Fase 2b ----
+    public static final DeferredBlock<LightningMachineBlock> STATIC_GENERATOR = register("static_generator", () -> new LightningMachineBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+                    .strength(10f, 100f).lightLevel(st -> st.getValue(LightningMachineBlock.ACTIVE) ? 4 : 0),
+            LCTiles.STATIC_GENERATOR, com.rumaruka.lc.common.tiles.machines.StaticGeneratorBE::new));
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.ChargingPlateBlock> CHARGING_PLATE = register("charging_plate",
+            () -> new com.rumaruka.lc.common.blocks.ChargingPlateBlock(metal(MapColor.COLOR_YELLOW).strength(0.5f).noCollission().forceSolidOn()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+
+    public static final List<DeferredBlock<com.rumaruka.lc.common.blocks.WirelessBlock>> WIRELESS = new ArrayList<>();
+    static {
+        String[] ids = {"le_transmitter_1", "le_transmitter_2", "le_transmitter_3", "le_receiver_1", "le_receiver_2", "le_receiver_3"};
+        var tiers = com.rumaruka.lc.common.blocks.WirelessBlock.Tier.values();
+        for (int i = 0; i < ids.length; i++) {
+            var tier = tiers[i];
+            WIRELESS.add(register(ids[i], () -> new com.rumaruka.lc.common.blocks.WirelessBlock(tier, metal(MapColor.METAL).strength(5f, 30f).noOcclusion())));
+        }
+    }
+
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.LightningDirectionalBlock> LIGHTNING_BREAKER = register("lightning_breaker",
+            () -> new com.rumaruka.lc.common.blocks.LightningDirectionalBlock(metal(MapColor.METAL).strength(3f, 30f),
+                    LCTiles.LIGHTNING_BREAKER, com.rumaruka.lc.common.tiles.LightningBreakerBE::new));
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.LightningDirectionalBlock> LIGHTNING_MINER = register("lightning_miner",
+            () -> new com.rumaruka.lc.common.blocks.LightningDirectionalBlock(metal(MapColor.GOLD).strength(3f, 30f),
+                    LCTiles.LIGHTNING_MINER, com.rumaruka.lc.common.tiles.machines.LightningMinerBE::new));
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.EnergyBusBlock> RF_PROVIDER = register("rf_provider",
+            () -> new com.rumaruka.lc.common.blocks.EnergyBusBlock(true, metal(MapColor.METAL).strength(5f, 30f)));
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.EnergyBusBlock> RF_RECEIVER = register("rf_receiver",
+            () -> new com.rumaruka.lc.common.blocks.EnergyBusBlock(false, metal(MapColor.METAL).strength(5f, 30f)));
+    public static final DeferredBlock<LightningMachineBlock> ENCH_REALLOCATOR = register("ench_reallocator", () -> new LightningMachineBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+                    .strength(10f, 100f).lightLevel(st -> st.getValue(LightningMachineBlock.ACTIVE) ? 7 : 0),
+            LCTiles.ENCH_REALLOCATOR, com.rumaruka.lc.common.tiles.machines.EnchReallocatorBE::new));
 }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XCX",
+    "COC",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "X": {
+      "item": "minecraft:quartz_block"
+    },
+    "O": {
+      "item": "lightningcraft:lightning_cell"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:static_generator"
+  }
+}

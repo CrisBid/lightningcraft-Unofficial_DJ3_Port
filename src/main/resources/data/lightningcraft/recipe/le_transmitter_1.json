@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "XOX",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:dusts/diamond"
+    },
+    "X": {
+      "tag": "c:plates/iron"
+    },
+    "O": {
+      "item": "lightningcraft:lightning_upgrade"
+    },
+    "T": {
+      "item": "lightningcraft:electricium_air_terminal"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:le_transmitter_1"
+  }
+}

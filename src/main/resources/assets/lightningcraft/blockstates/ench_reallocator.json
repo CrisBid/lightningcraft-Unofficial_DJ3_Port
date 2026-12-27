@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lightningcraft:block/ench_reallocator"
+    },
+    "facing=east": {
+      "model": "lightningcraft:block/ench_reallocator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lightningcraft:block/ench_reallocator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lightningcraft:block/ench_reallocator",
+      "y": 270
+    }
+  }
+}

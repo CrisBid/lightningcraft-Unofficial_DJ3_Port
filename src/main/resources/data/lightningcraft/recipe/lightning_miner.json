@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XCX",
+    "GAG",
+    "XIX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/gold"
+    },
+    "G": {
+      "tag": "c:plates/skyfather"
+    },
+    "I": {
+      "item": "lightningcraft:electricium_pickaxe"
+    },
+    "A": {
+      "item": "lightningcraft:lightning_breaker"
+    },
+    "C": {
+      "tag": "c:plates/electricium"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_miner"
+  }
+}

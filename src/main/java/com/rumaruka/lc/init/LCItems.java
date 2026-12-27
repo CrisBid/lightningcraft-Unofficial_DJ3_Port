@@ -103,6 +103,9 @@ public class LCItems {
     public static final DeferredItem<LCItemMagnet> ITEM_MAGNET_3 = register("item_magnet_3", () -> new LCItemMagnet(24));
     public static final DeferredItem<LCItemMagnet> ITEM_MAGNET_4 = register("item_magnet_4", () -> new LCItemMagnet(32));
     /** Só usado como ícone (aba criativa e JEI). */
+    public static final DeferredItem<com.rumaruka.lc.common.items.WirelessMarkerItem> WIRELESS_MARKER = register("wireless_marker",
+            () -> new com.rumaruka.lc.common.items.WirelessMarkerItem(new Item.Properties()));
+
     public static final DeferredItem<Item> LIGHTNING = ITEMS.register("lightning", () -> new Item(new Item.Properties()));
 
     /** Conteúdo da aba criativa: blocos, materiais e ferramentas (as com LE já vêm carregadas). */

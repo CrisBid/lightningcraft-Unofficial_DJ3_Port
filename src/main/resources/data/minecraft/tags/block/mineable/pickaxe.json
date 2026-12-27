@@ -51,6 +51,19 @@
     "lightningcraft:skyfather_air_terminal",
     "lightningcraft:mystic_air_terminal",
     "lightningcraft:lightning_furnace",
-    "lightningcraft:lightning_crusher"
+    "lightningcraft:lightning_crusher",
+    "lightningcraft:static_generator",
+    "lightningcraft:ench_reallocator",
+    "lightningcraft:charging_plate",
+    "lightningcraft:le_transmitter_1",
+    "lightningcraft:le_transmitter_2",
+    "lightningcraft:le_transmitter_3",
+    "lightningcraft:le_receiver_1",
+    "lightningcraft:le_receiver_2",
+    "lightningcraft:le_receiver_3",
+    "lightningcraft:lightning_breaker",
+    "lightningcraft:lightning_miner",
+    "lightningcraft:rf_provider",
+    "lightningcraft:rf_receiver"
   ]
 }

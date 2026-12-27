@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lightningcraft:wireless_marker"
+    }
+  ],
+  "result": {
+    "id": "lightningcraft:wireless_marker"
+  }
+}

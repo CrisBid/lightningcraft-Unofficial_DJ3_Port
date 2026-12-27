@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "XAX",
+    "XEX"
+  ],
+  "key": {
+    "A": {
+      "item": "lightningcraft:ensorcelled_core"
+    },
+    "E": {
+      "item": "minecraft:enchanting_table"
+    },
+    "T": {
+      "item": "lightningcraft:chiseled_understone_bricks"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "X": {
+      "item": "lightningcraft:chiseled_demonstone_bricks"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:ench_reallocator"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "XOX",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:dusts/redstone"
+    },
+    "X": {
+      "tag": "c:plates/gold"
+    },
+    "O": {
+      "item": "lightningcraft:lightning_upgrade"
+    },
+    "T": {
+      "item": "lightningcraft:electricium_air_terminal"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:le_receiver_1"
+  }
+}

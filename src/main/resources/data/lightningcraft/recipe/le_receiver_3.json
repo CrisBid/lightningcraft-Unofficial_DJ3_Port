@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "XOX",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "X": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "O": {
+      "item": "lightningcraft:le_receiver_2"
+    },
+    "T": {
+      "item": "lightningcraft:mystic_air_terminal"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:le_receiver_3"
+  }
+}

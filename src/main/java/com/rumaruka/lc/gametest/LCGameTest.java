@@ -3,7 +3,14 @@ package com.rumaruka.lc.gametest;
 import com.rumaruka.lc.LightningCraft;
 import com.rumaruka.lc.init.LCBlocks;
 import com.rumaruka.lc.common.blocks.AirTerminalBlock;
+import com.rumaruka.lc.common.blocks.LightningDirectionalBlock;
+import com.rumaruka.lc.common.items.WirelessMarkerItem;
+import com.rumaruka.lc.common.tiles.EnergyBusBE;
 import com.rumaruka.lc.common.tiles.LightningCellBE;
+import com.rumaruka.lc.common.tiles.WirelessReceiverBE;
+import com.rumaruka.lc.common.tiles.machines.EnchReallocatorBE;
+import com.rumaruka.lc.common.tiles.machines.LightningMinerBE;
+import com.rumaruka.lc.common.tiles.machines.StaticGeneratorBE;
 import com.rumaruka.lc.common.tiles.machines.LightningCrusherBE;
 import com.rumaruka.lc.common.tiles.machines.LightningFurnaceBE;
 import com.rumaruka.lc.common.tiles.machines.LightningInfuserBE;
@@ -233,6 +240,162 @@ public class LCGameTest {
         helper.succeedWhen(() -> {
             helper.assertItemEntityPresent(LCItems.LIGHTNING_UPGRADE.get(), pos, 2);
             helper.assertItemEntityPresent(LCBlocks.LIGHTNING_CELL.get().asItem(), pos, 2);
+        });
+    }
+
+    // ------------------------------------------------------------------ fase 2b
+
+    @GameTest(template = "dj3_empty")
+    public static void phase2bRecipes(GameTestHelper helper) {
+        RecipeManager manager = helper.getLevel().getRecipeManager();
+        List<String> missing = new ArrayList<>();
+        for (String id : List.of("lightning_breaker", "lightning_miner", "static_generator", "ench_reallocator", "le_transmitter_1",
+                "le_transmitter_3", "le_receiver_1", "le_receiver_3", "rf_provider", "rf_receiver", "wireless_marker",
+                "wireless_marker_reset", "charging_plate")) {
+            if (manager.byKey(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, id)).isEmpty()) missing.add(id);
+        }
+        helper.assertTrue(missing.isEmpty(), "receitas ausentes: " + missing);
+        helper.succeed();
+    }
+
+    private static void useItem(GameTestHelper helper, Player player, ItemStack stack, BlockPos rel) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos abs = helper.absolutePos(rel);
+        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false)));
+    }
+
+    /**
+     * Cell + transmissor tier 1 de um lado, receptor + furnace do outro, ligados com o Tx/Rx Link Tag.
+     * A furnace gasta 1 LE / eficiência do link, com eficiência 0,45 − distância² × 0,00025.
+     */
+    @GameTest(template = "dj3_box", timeoutTicks = 200)
+    public static void wirelessLink(GameTestHelper helper) {
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 1), 100);
+        BlockPos txPos = new BlockPos(1, 1, 2), rxPos = new BlockPos(4, 1, 4), furnacePos = new BlockPos(4, 1, 5);
+        helper.setBlock(txPos, LCBlocks.WIRELESS.get(0).get());
+        helper.setBlock(rxPos, LCBlocks.WIRELESS.get(3).get());
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack marker = new ItemStack(LCItems.WIRELESS_MARKER.get());
+        useItem(helper, player, marker, txPos);
+        helper.assertTrue(WirelessMarkerItem.isMarked(marker), "transmissor não marcado");
+        useItem(helper, player, marker, rxPos);
+        WirelessReceiverBE rx = helper.getBlockEntity(rxPos);
+        helper.assertTrue(helper.absolutePos(txPos).equals(rx.txPos()), "receptor não ligado: " + rx.txPos());
+        helper.setBlock(furnacePos, LCBlocks.LIGHTNING_FURNACE.get());
+        LightningFurnaceBE furnace = helper.getBlockEntity(furnacePos);
+        furnace.inventory.setStackInSlot(0, new ItemStack(Items.RAW_IRON, 2));
+        double eff = 0.45 - helper.absolutePos(txPos).distSqr(helper.absolutePos(rxPos)) * 0.00025;
+        helper.succeedWhen(() -> {
+            helper.assertTrue(Math.abs(rx.efficiency - eff) < 1e-9, "eficiência do link: " + rx.efficiency);
+            helper.assertTrue(furnace.inventory.getStackInSlot(1).getCount() == 2, "saída: " + furnace.inventory.getStackInSlot(1));
+            helper.assertTrue(Math.abs(cell.getStoredPower() - (100 - 1 / eff)) < 1e-6, "LE na cell: " + cell.getStoredPower());
+        });
+    }
+
+    /** Electrostatic Generator: com a carga quase em 100, um bloco a mais chama o raio que a cell (com terminal) absorve. */
+    @GameTest(template = "dj3_box", timeoutTicks = 100)
+    public static void staticGenerator(GameTestHelper helper) {
+        BlockPos cellPos = new BlockPos(2, 1, 2);
+        LightningCellBE cell = chargedCell(helper, cellPos, 100);
+        helper.setBlock(cellPos.above(), LCBlocks.AIR_TERMINALS.get(AirTerminalBlock.Metal.SKYFATHER.ordinal()).get());
+        BlockPos genPos = new BlockPos(3, 1, 2);
+        helper.setBlock(genPos, LCBlocks.STATIC_GENERATOR.get());
+        StaticGeneratorBE gen = helper.getBlockEntity(genPos);
+        gen.storedCharge = 99.5;
+        gen.inventory.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 4));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(cell.getStoredPower() > 199, "LE na cell: " + cell.getStoredPower());
+            helper.assertTrue(gen.storedCharge < 1, "carga: " + gen.storedCharge);
+        });
+    }
+
+    /** Breaker virado para cima quebra a pedra por 0,3 LE. */
+    @GameTest(template = "dj3_box", timeoutTicks = 60)
+    public static void breakerBreaks(GameTestHelper helper) {
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 2), 100);
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, LCBlocks.LIGHTNING_BREAKER.get().defaultBlockState().setValue(LightningDirectionalBlock.FACING, Direction.UP));
+        helper.setBlock(pos.above(), net.minecraft.world.level.block.Blocks.STONE);
+        helper.succeedWhen(() -> {
+            helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, pos.above());
+            helper.assertTrue(Math.abs(cell.getStoredPower() - 99.7) < 1e-6, "LE na cell: " + cell.getStoredPower());
+        });
+    }
+
+    /** Miner em túnel 1x1 para cima: tira a pedra, guarda o pedregulho e tapa o buraco com terra dos slots. */
+    @GameTest(template = "dj3_box", timeoutTicks = 200)
+    public static void minerMines(GameTestHelper helper) {
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 2), 100);
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, LCBlocks.LIGHTNING_MINER.get().defaultBlockState().setValue(LightningDirectionalBlock.FACING, Direction.UP));
+        helper.setBlock(pos.above(), net.minecraft.world.level.block.Blocks.STONE);
+        LightningMinerBE miner = helper.getBlockEntity(pos);
+        miner.mode = LightningMinerBE.Mode.SHAFT;
+        miner.inventory.setStackInSlot(0, new ItemStack(Items.DIRT, 4));
+        helper.succeedWhen(() -> {
+            helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.DIRT, pos.above());
+            helper.assertTrue(miner.inventory.getStackInSlot(0).getCount() == 3, "terra: " + miner.inventory.getStackInSlot(0));
+            helper.assertTrue(miner.inventory.getStackInSlot(1).is(Items.COBBLESTONE), "drop: " + miner.inventory.getStackInSlot(1));
+            helper.assertTrue(Math.abs(cell.getStoredPower() - 99.5) < 1e-6, "LE na cell: " + cell.getStoredPower());
+        });
+    }
+
+    /** LE to RF Export Bus: cada LE da cell vira 50 FE. */
+    @GameTest(template = "dj3_box", timeoutTicks = 40)
+    public static void rfProvider(GameTestHelper helper) {
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 2), 100);
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, LCBlocks.RF_PROVIDER.get());
+        EnergyBusBE bus = helper.getBlockEntity(pos);
+        helper.runAfterDelay(10, () -> {
+            int fe = bus.getEnergyStored();
+            helper.assertTrue(fe > 0 && fe % 50 == 0, "FE: " + fe);
+            helper.assertTrue(Math.abs(cell.getStoredPower() + fe / 50D - 100) < 1e-6, "LE " + cell.getStoredPower() + " e FE " + fe);
+            helper.assertTrue(helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                    helper.absolutePos(pos), Direction.NORTH) != null, "sem capability de energia");
+            helper.succeed();
+        });
+    }
+
+    /** RF Lightning Generator: 50.000 FE viram um raio sobre a cell, que absorve 100 LE × eficiência. */
+    @GameTest(template = "dj3_box", timeoutTicks = 150)
+    public static void rfReceiver(GameTestHelper helper) {
+        BlockPos cellPos = new BlockPos(2, 1, 2);
+        LightningCellBE cell = chargedCell(helper, cellPos, 0);
+        helper.setBlock(cellPos.above(), LCBlocks.AIR_TERMINALS.get(AirTerminalBlock.Metal.SKYFATHER.ordinal()).get());
+        BlockPos pos = new BlockPos(3, 1, 2);
+        helper.setBlock(pos, LCBlocks.RF_RECEIVER.get());
+        EnergyBusBE bus = helper.getBlockEntity(pos);
+        bus.setEnergyStored(50_000);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(Math.abs(cell.getStoredPower() - 100) < 1e-6, "LE na cell: " + cell.getStoredPower());
+            helper.assertTrue(bus.getEnergyStored() == 0, "FE: " + bus.getEnergyStored());
+        });
+    }
+
+    /** Enchantment Reallocator: passa Sharpness de um livro encantado para um livro comum, cobrando 5 níveis e 55 LE. */
+    @GameTest(template = "dj3_box", timeoutTicks = 260)
+    public static void enchReallocator(GameTestHelper helper) {
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 2), 100);
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, LCBlocks.ENCH_REALLOCATOR.get());
+        EnchReallocatorBE realloc = helper.getBlockEntity(pos);
+        var sharpness = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
+        realloc.inventory.setStackInSlot(0, net.minecraft.world.item.EnchantedBookItem.createForEnchantment(
+                new net.minecraft.world.item.enchantment.EnchantmentInstance(sharpness, 3)));
+        realloc.inventory.setStackInSlot(1, new ItemStack(Items.BOOK));
+        var player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.giveExperienceLevels(10);
+        helper.assertTrue(realloc.handleButton(1, player), "botão recusado");
+        helper.succeedWhen(() -> {
+            ItemStack bottom = realloc.inventory.getStackInSlot(1);
+            helper.assertTrue(bottom.is(Items.ENCHANTED_BOOK), "baixo: " + bottom);
+            helper.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(bottom).getLevel(sharpness) == 3, "sem Sharpness III");
+            helper.assertTrue(realloc.inventory.getStackInSlot(0).is(Items.BOOK), "cima: " + realloc.inventory.getStackInSlot(0));
+            helper.assertTrue(player.experienceLevel == 5, "níveis: " + player.experienceLevel);
+            helper.assertTrue(Math.abs(cell.getStoredPower() - 45) < 1e-6, "LE na cell: " + cell.getStoredPower());
         });
     }
 }

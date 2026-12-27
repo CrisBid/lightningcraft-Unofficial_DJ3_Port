@@ -43,9 +43,23 @@ public abstract class LightningUserBE extends LCBlockEntity {
         return false;
     }
 
-    /** Gancho para os receptores sem fio (fase 2b). Deve chamar {@link #setCell} se achar uma cell. */
+    /**
+     * Procura um receptor sem fio em volta ligado a um transmissor que tenha cell.
+     * A eficiência passa a ser a do link (qualidade do transmissor menos a perda pela distância).
+     */
     @Nullable
     protected LightningCellBE findRemoteCell() {
+        if (level == null) return null;
+        for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-1, -1, -1), worldPosition.offset(1, 1, 1))) {
+            if (p.equals(worldPosition)) continue;
+            if (level.getBlockEntity(p) instanceof WirelessReceiverBE rx) {
+                WirelessTransmitterBE tx = rx.transmitter();
+                if (tx != null && rx.efficiency > 0 && tx.hasLPCell()) {
+                    setCell(tx.tileCell, rx.efficiency);
+                    return tx.tileCell;
+                }
+            }
+        }
         return null;
     }
 
