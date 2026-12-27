@@ -1,0 +1,25 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:dusts/mystic"
+  },
+  "cost": 100,
+  "result": {
+    "id": "lightningcraft:divine_underpowder",
+    "count": 4
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:empowered_underpowder"
+    },
+    {
+      "item": "lightningcraft:empowered_underpowder"
+    },
+    {
+      "item": "lightningcraft:empowered_underpowder"
+    },
+    {
+      "item": "lightningcraft:empowered_underpowder"
+    }
+  ]
+}

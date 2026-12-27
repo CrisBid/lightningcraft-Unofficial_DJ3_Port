@@ -1,0 +1,21 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:ice"
+  },
+  "cost": 15,
+  "result": {
+    "id": "minecraft:packed_ice"
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:ice"
+    }
+  ]
+}

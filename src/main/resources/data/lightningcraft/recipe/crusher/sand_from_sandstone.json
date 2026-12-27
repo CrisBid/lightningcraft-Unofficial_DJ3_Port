@@ -1,0 +1,9 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:sandstone/uncolored_blocks"
+  },
+  "result": {
+    "id": "minecraft:sand"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:ores/diamond"
+    },
+    "subtracted": {
+      "item": "lightningcraft:underworld_diamond_ore"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:diamond_dust",
+    "count": 3
+  }
+}

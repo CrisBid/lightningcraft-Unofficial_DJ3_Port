@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "result": {
+    "id": "minecraft:snowball",
+    "count": 6
+  }
+}

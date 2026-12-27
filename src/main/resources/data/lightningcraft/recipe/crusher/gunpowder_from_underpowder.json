@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "lightningcraft:underpowder"
+  },
+  "result": {
+    "id": "minecraft:gunpowder",
+    "count": 2
+  }
+}

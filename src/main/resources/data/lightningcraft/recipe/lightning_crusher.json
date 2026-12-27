@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZCZ",
+    "XAX",
+    "ZIZ"
+  ],
+  "key": {
+    "Z": {
+      "item": "minecraft:iron_bars"
+    },
+    "X": {
+      "tag": "c:obsidians"
+    },
+    "I": {
+      "tag": "c:plates/electricium"
+    },
+    "A": {
+      "item": "lightningcraft:lightning_furnace"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_crusher"
+  }
+}

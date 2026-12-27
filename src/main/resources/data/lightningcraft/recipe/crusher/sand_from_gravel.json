@@ -1,0 +1,9 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:gravels"
+  },
+  "result": {
+    "id": "minecraft:sand"
+  }
+}

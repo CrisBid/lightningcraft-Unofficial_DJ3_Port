@@ -1,0 +1,18 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:ingots/iron"
+  },
+  "cost": 30,
+  "result": {
+    "id": "lightningcraft:electricium_ingot"
+  },
+  "surrounding": [
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:gems/diamond"
+    }
+  ]
+}

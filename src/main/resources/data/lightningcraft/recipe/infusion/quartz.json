@@ -1,0 +1,18 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:granite"
+  },
+  "cost": 40,
+  "result": {
+    "id": "minecraft:quartz"
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:diorite"
+    },
+    {
+      "item": "minecraft:diorite"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:ores/quartz"
+  },
+  "result": {
+    "id": "lightningcraft:quartz_dust",
+    "count": 4
+  }
+}

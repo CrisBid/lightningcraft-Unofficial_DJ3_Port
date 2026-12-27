@@ -1,0 +1,23 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": [
+    {
+      "item": "lightningcraft:understone"
+    },
+    {
+      "item": "lightningcraft:understone_bricks"
+    },
+    {
+      "item": "lightningcraft:chiseled_understone_bricks"
+    },
+    {
+      "item": "lightningcraft:fancy_understone_bricks"
+    },
+    {
+      "item": "lightningcraft:understone_tiles"
+    }
+  ],
+  "result": {
+    "id": "lightningcraft:undersand"
+  }
+}

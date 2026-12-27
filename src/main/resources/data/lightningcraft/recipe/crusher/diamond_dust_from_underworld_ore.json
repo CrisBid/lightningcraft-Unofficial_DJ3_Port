@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "lightningcraft:underworld_diamond_ore"
+  },
+  "result": {
+    "id": "lightningcraft:diamond_dust",
+    "count": 6
+  }
+}

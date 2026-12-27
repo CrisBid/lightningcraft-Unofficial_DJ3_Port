@@ -1,0 +1,24 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:ingots/electricium"
+  },
+  "cost": 85,
+  "result": {
+    "id": "lightningcraft:skyfather_ingot"
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:thunderstone"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "lightningcraft:thunderstone"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ]
+}

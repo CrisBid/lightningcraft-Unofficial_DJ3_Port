@@ -1,0 +1,9 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:nuggets/skyfather"
+  },
+  "result": {
+    "id": "minecraft:ender_eye"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "lightningcraft:block/advanced_lightning_cell"
+    }
+  }
+}

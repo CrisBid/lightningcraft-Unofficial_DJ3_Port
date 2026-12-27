@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " X ",
+    "PIP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/mystic"
+    },
+    "X": {
+      "tag": "c:rods/mystic"
+    },
+    "P": {
+      "tag": "c:plates/mystic"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:mystic_air_terminal"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "minecraft:saddle"
+  },
+  "result": {
+    "id": "minecraft:leather",
+    "count": 5
+  }
+}

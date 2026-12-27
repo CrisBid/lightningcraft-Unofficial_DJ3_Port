@@ -35,6 +35,22 @@
     "lightningcraft:demonstone_brick_stairs",
     "lightningcraft:understone_brick_stairs",
     "lightningcraft:corrupt_stone_wall",
-    "lightningcraft:lightning_infuser"
+    "lightningcraft:lightning_infuser",
+    "lightningcraft:lightning_cell",
+    "lightningcraft:advanced_lightning_cell",
+    "lightningcraft:mystic_lightning_cell",
+    "lightningcraft:creative_lightning_cell",
+    "lightningcraft:iron_air_terminal",
+    "lightningcraft:steel_air_terminal",
+    "lightningcraft:lead_air_terminal",
+    "lightningcraft:tin_air_terminal",
+    "lightningcraft:aluminum_air_terminal",
+    "lightningcraft:gold_air_terminal",
+    "lightningcraft:copper_air_terminal",
+    "lightningcraft:electricium_air_terminal",
+    "lightningcraft:skyfather_air_terminal",
+    "lightningcraft:mystic_air_terminal",
+    "lightningcraft:lightning_furnace",
+    "lightningcraft:lightning_crusher"
   ]
 }

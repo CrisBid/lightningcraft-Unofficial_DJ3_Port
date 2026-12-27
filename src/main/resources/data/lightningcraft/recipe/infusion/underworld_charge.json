@@ -1,0 +1,21 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:fire_charge"
+  },
+  "cost": 100,
+  "result": {
+    "id": "lightningcraft:underworld_charge"
+  },
+  "surrounding": [
+    {
+      "tag": "c:dusts/diamond"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "minecraft:obsidian"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "minecraft:sea_lantern"
+  },
+  "result": {
+    "id": "minecraft:prismarine_crystals",
+    "count": 4
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:ingots/skyfather"
+  },
+  "cost": 160,
+  "result": {
+    "id": "lightningcraft:mystic_ingot",
+    "count": 2
+  },
+  "surrounding": [
+    {
+      "tag": "c:nuggets/nether_star"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "lightningcraft:ichor"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    }
+  ]
+}

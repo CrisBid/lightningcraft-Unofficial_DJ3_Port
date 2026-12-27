@@ -1,0 +1,18 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:obsidian"
+  },
+  "cost": 40,
+  "result": {
+    "id": "lightningcraft:underworld_charge"
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "lightningcraft:empowered_underpowder"
+    }
+  ]
+}

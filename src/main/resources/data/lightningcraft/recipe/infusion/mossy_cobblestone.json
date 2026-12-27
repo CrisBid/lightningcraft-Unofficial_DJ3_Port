@@ -1,0 +1,15 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:cobblestones"
+  },
+  "cost": 10,
+  "result": {
+    "id": "minecraft:mossy_cobblestone"
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:vine"
+    }
+  ]
+}

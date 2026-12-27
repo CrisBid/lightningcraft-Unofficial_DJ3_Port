@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " X ",
+    "PIP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/electricium"
+    },
+    "X": {
+      "tag": "c:rods/electricium"
+    },
+    "P": {
+      "tag": "c:plates/electricium"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:electricium_air_terminal"
+  }
+}

@@ -2,7 +2,6 @@ package com.rumaruka.lc.misc;
 
 
 import com.rumaruka.lc.LightningCraft;
-import com.rumaruka.lc.common.events.LightningCheckEvent;
 import com.rumaruka.lc.common.items.tools.electro.IElectro;
 import com.rumaruka.lc.init.LCDataComponent;
 import net.minecraft.core.BlockPos;
@@ -32,19 +31,13 @@ public class LCUtils {
         return TAG_LE;
     }
 
-    public static void lightning(BlockPos pos, Level level, Player pPlayer, boolean imune) {
-
+    /** Faz cair um raio no bloco. PORT (DJ3 1.21.1): sem a invulnerabilidade do jogador, que podia ficar presa. */
+    public static void lightning(BlockPos pos, Level level) {
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt != null) {
-            bolt.setPos(pos.getX(), pos.getY(), pos.getZ());
+            bolt.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(pos));
             level.addFreshEntity(bolt);
-
-            pPlayer.setInvulnerable(imune);
-            if (!bolt.isAlive()) {
-                LightningCheckEvent.isStuck = false;
-            }
         }
-
     }
 
     public static void damageStack(int damage, @Nonnull ItemStack stack, LivingEntity user, EquipmentSlot slot) {
@@ -91,12 +84,6 @@ public class LCUtils {
                 }
             }
         }
-
-    }
-
-    public static int getMaxInfuserLE() {
-
-        return 1_000_000;
 
     }
 

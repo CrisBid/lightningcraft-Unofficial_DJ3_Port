@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " X ",
+    "PIP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/skyfather"
+    },
+    "X": {
+      "tag": "c:rods/skyfather"
+    },
+    "P": {
+      "tag": "c:plates/skyfather"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:skyfather_air_terminal"
+  }
+}

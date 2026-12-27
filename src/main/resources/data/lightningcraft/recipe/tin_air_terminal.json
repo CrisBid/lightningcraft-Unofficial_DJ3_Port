@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " X ",
+    "PIP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/tin"
+    },
+    "X": {
+      "tag": "c:rods/tin"
+    },
+    "P": {
+      "tag": "c:plates/tin"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:tin_air_terminal"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
+      }
+    }
+  ]
+}

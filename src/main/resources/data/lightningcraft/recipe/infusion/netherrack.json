@@ -1,0 +1,16 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:cobblestones"
+  },
+  "cost": 15,
+  "result": {
+    "id": "minecraft:netherrack",
+    "count": 2
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:demon_blood"
+    }
+  ]
+}

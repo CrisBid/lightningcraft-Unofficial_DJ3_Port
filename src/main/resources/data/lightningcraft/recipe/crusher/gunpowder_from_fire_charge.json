@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "minecraft:fire_charge"
+  },
+  "result": {
+    "id": "minecraft:gunpowder",
+    "count": 3
+  }
+}

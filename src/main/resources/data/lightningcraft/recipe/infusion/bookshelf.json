@@ -1,0 +1,25 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "minecraft:logs"
+  },
+  "cost": 10,
+  "result": {
+    "id": "minecraft:bookshelf",
+    "count": 2
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:book"
+    }
+  ]
+}

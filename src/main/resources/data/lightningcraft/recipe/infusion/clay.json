@@ -1,0 +1,28 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:dirt"
+  },
+  "cost": 15,
+  "result": {
+    "id": "minecraft:clay",
+    "count": 3
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    }
+  ]
+}

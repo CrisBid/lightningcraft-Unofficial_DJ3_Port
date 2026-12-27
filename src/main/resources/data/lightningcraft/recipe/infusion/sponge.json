@@ -1,0 +1,15 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "minecraft:wool"
+  },
+  "cost": 10,
+  "result": {
+    "id": "minecraft:sponge"
+  },
+  "surrounding": [
+    {
+      "tag": "c:slime_balls"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:storage_blocks/iron"
+  },
+  "cost": 270,
+  "result": {
+    "id": "lightningcraft:electricium_block"
+  },
+  "surrounding": [
+    {
+      "tag": "c:storage_blocks/gold"
+    },
+    {
+      "tag": "c:storage_blocks/diamond"
+    }
+  ]
+}

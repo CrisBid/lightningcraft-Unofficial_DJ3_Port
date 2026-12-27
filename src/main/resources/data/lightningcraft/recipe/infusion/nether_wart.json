@@ -1,0 +1,16 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:wheat_seeds"
+  },
+  "cost": 20,
+  "result": {
+    "id": "minecraft:nether_wart",
+    "count": 2
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:demon_blood"
+    }
+  ]
+}

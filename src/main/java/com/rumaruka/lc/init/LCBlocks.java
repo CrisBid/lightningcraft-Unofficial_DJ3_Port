@@ -1,6 +1,11 @@
 package com.rumaruka.lc.init;
 
-import com.rumaruka.lc.common.blocks.InfuserBlock;
+import com.rumaruka.lc.common.blocks.AirTerminalBlock;
+import com.rumaruka.lc.common.blocks.LightningCellBlock;
+import com.rumaruka.lc.common.blocks.LightningMachineBlock;
+import com.rumaruka.lc.common.tiles.machines.LightningCrusherBE;
+import com.rumaruka.lc.common.tiles.machines.LightningFurnaceBE;
+import com.rumaruka.lc.common.tiles.machines.LightningInfuserBE;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -126,7 +131,38 @@ public class LCBlocks {
     public static final DeferredBlock<ColoredFallingBlock> UNDERSAND = register("undersand", () -> new ColoredFallingBlock(
             new ColorRGBA(0x2b1f1f), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1f).sound(SoundType.SAND)));
 
-    // ---- Máquinas (fase 2) ----
-    public static final DeferredBlock<InfuserBlock> LIGHTNING_INFUSER = register("lightning_infuser", () -> new InfuserBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f, 2.5f)));
+    // ---- Energia LE (fase 2) ----
+    private static BlockBehaviour.Properties machine(boolean glows) {
+        BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops().strength(3.5f, 15f);
+        return glows ? p.lightLevel(st -> st.getValue(LightningMachineBlock.ACTIVE) ? 13 : 0) : p;
+    }
+
+    public static final List<DeferredBlock<LightningCellBlock>> CELLS = new ArrayList<>();
+    public static final DeferredBlock<LightningCellBlock> LIGHTNING_CELL = cell("lightning_cell", LightningCellBlock.Tier.BASIC);
+    public static final DeferredBlock<LightningCellBlock> ADVANCED_LIGHTNING_CELL = cell("advanced_lightning_cell", LightningCellBlock.Tier.ADVANCED);
+    public static final DeferredBlock<LightningCellBlock> MYSTIC_LIGHTNING_CELL = cell("mystic_lightning_cell", LightningCellBlock.Tier.MYSTIC);
+    public static final DeferredBlock<LightningCellBlock> CREATIVE_LIGHTNING_CELL = cell("creative_lightning_cell", LightningCellBlock.Tier.CREATIVE);
+
+    private static DeferredBlock<LightningCellBlock> cell(String name, LightningCellBlock.Tier tier) {
+        DeferredBlock<LightningCellBlock> b = register(name, () -> new LightningCellBlock(tier,
+                metal(MapColor.COLOR_LIGHT_BLUE).strength(tier == LightningCellBlock.Tier.CREATIVE ? -1f : 5f, tier == LightningCellBlock.Tier.CREATIVE ? 3600000f : 30f)));
+        CELLS.add(b);
+        return b;
+    }
+
+    public static final List<DeferredBlock<AirTerminalBlock>> AIR_TERMINALS = new ArrayList<>();
+    static {
+        for (AirTerminalBlock.Metal metal : AirTerminalBlock.Metal.values()) {
+            AIR_TERMINALS.add(register(metal.id + "_air_terminal", () -> new AirTerminalBlock(metal,
+                    metal(MapColor.METAL).strength(3f, 15f).noOcclusion())));
+        }
+    }
+
+    public static final DeferredBlock<LightningMachineBlock> LIGHTNING_FURNACE = register("lightning_furnace", () -> new LightningMachineBlock(
+            machine(true), LCTiles.LIGHTNING_FURNACE, LightningFurnaceBE::new));
+    public static final DeferredBlock<LightningMachineBlock> LIGHTNING_CRUSHER = register("lightning_crusher", () -> new LightningMachineBlock(
+            machine(true), LCTiles.LIGHTNING_CRUSHER, LightningCrusherBE::new));
+    public static final DeferredBlock<LightningMachineBlock> LIGHTNING_INFUSER = register("lightning_infuser", () -> new LightningMachineBlock(
+            machine(false), LCTiles.LIGHTNING_INFUSER, LightningInfuserBE::new));
 }

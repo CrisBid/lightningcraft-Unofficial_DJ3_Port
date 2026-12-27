@@ -1,0 +1,18 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "lightningcraft:thunderstone"
+  },
+  "cost": 35,
+  "result": {
+    "id": "lightningcraft:demonstone"
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    }
+  ]
+}

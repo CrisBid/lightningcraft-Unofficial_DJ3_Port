@@ -1,0 +1,9 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:nuggets/mystic"
+  },
+  "result": {
+    "id": "lightningcraft:demon_blood"
+  }
+}

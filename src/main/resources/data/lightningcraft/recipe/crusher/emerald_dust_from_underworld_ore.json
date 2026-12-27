@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "lightningcraft:underworld_emerald_ore"
+  },
+  "result": {
+    "id": "lightningcraft:emerald_dust",
+    "count": 6
+  }
+}

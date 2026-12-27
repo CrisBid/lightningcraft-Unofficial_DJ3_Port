@@ -1,0 +1,24 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "lightningcraft:lightning_upgrade"
+  },
+  "cost": 250,
+  "result": {
+    "id": "lightningcraft:ensorcelled_core"
+  },
+  "surrounding": [
+    {
+      "tag": "c:dusts/diamond"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "lightningcraft:guards_bonemeal"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    }
+  ]
+}

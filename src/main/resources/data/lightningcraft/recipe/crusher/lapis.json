@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:ores/lapis"
+  },
+  "result": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 9
+  }
+}

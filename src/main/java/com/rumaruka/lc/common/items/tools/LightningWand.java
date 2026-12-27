@@ -1,6 +1,5 @@
 package com.rumaruka.lc.common.items.tools;
 
-import com.rumaruka.lc.common.events.LightningCheckEvent;
 import com.rumaruka.lc.misc.LCUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -26,8 +25,7 @@ public class LightningWand extends Item {
             if (hitResult.getType() == HitResult.Type.BLOCK) {
                 var pos = hitResult.getBlockPos();
                 LCUtils.damageStack(1, itemInHand, pPlayer, EquipmentSlot.MAINHAND);
-                LCUtils.lightning(pos, pLevel, pPlayer, LightningCheckEvent.isStuck);
-                LightningCheckEvent.isStuck=false;
+                LCUtils.lightning(pos, pLevel);
             }
             return InteractionResultHolder.success(itemInHand);
         }

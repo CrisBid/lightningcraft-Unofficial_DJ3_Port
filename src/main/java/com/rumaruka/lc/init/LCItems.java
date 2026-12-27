@@ -80,7 +80,7 @@ public class LCItems {
     public static final DeferredItem<Item> DIAMOND_DUST = simple("diamond_dust");
     public static final DeferredItem<Item> EMERALD_DUST = simple("emerald_dust");
     public static final DeferredItem<Item> QUARTZ_DUST = simple("quartz_dust");
-    public static final DeferredItem<Item> LIGHTNING_UPGRADE = simple("lightning_upgrade");
+    public static final DeferredItem<com.rumaruka.lc.common.items.LightningUpgradeItem> LIGHTNING_UPGRADE = register("lightning_upgrade", () -> new com.rumaruka.lc.common.items.LightningUpgradeItem(new Item.Properties()));
     public static final DeferredItem<Item> DEMON_BLOOD = simple("demon_blood", Rarity.RARE, false);
     public static final DeferredItem<Item> UNDERWORLD_CHARGE = simple("underworld_charge", Rarity.RARE, false);
     public static final DeferredItem<Item> GUARDS_BONE = simple("guards_bone", Rarity.RARE, false);

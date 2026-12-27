@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:ores/redstone"
+  },
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 6
+  }
+}

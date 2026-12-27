@@ -1,0 +1,32 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": [
+    {
+      "item": "minecraft:prismarine"
+    },
+    {
+      "item": "minecraft:prismarine_bricks"
+    },
+    {
+      "item": "minecraft:dark_prismarine"
+    }
+  ],
+  "cost": 75,
+  "result": {
+    "id": "minecraft:emerald"
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    }
+  ]
+}

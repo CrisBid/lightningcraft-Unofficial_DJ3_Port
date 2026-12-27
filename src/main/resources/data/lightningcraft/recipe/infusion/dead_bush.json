@@ -1,0 +1,15 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "minecraft:saplings"
+  },
+  "cost": 10,
+  "result": {
+    "id": "minecraft:dead_bush"
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:sand"
+    }
+  ]
+}

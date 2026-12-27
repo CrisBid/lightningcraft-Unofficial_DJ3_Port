@@ -2,7 +2,11 @@ package com.rumaruka.lc.common.compat.jei;
 
 import com.rumaruka.lc.common.compat.jei.transform.TransformCategory;
 import com.rumaruka.lc.common.recipes.transform.TransformRecipe;
+import com.rumaruka.lc.common.compat.jei.crusher.CrusherCategory;
+import com.rumaruka.lc.common.compat.jei.infusion.InfusionCategory;
+import com.rumaruka.lc.init.LCBlocks;
 import com.rumaruka.lc.init.LCItems;
+import com.rumaruka.lc.init.LCRecipes;
 import com.rumaruka.lc.misc.LCUtils;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -30,16 +34,23 @@ public class JEILCPlugin implements IModPlugin {
         RecipeManager recipeManager = level.getRecipeManager();
         var transform = recipeManager.getAllRecipesFor(TransformRecipe.RECIPE_TYPE);
         registration.addRecipes(ModConts.TRANSFORM, transform);
+        registration.addRecipes(ModConts.CRUSHER, recipeManager.getAllRecipesFor(LCRecipes.CRUSHER_TYPE.get()));
+        registration.addRecipes(ModConts.INFUSION, recipeManager.getAllRecipesFor(LCRecipes.INFUSION_TYPE.get()));
     }
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        registration.addRecipeCategories(new TransformCategory(registration.getJeiHelpers().getGuiHelper()));
+        var gui = registration.getJeiHelpers().getGuiHelper();
+        registration.addRecipeCategories(new TransformCategory(gui), new CrusherCategory(gui), new InfusionCategory(gui));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(LCItems.LIGHTNING.get()), ModConts.TRANSFORM);
+        registration.addRecipeCatalyst(new ItemStack(LCItems.LIGHTNING_WAND.get()), ModConts.TRANSFORM);
+        registration.addRecipeCatalyst(new ItemStack(LCBlocks.LIGHTNING_CRUSHER.get()), ModConts.CRUSHER);
+        registration.addRecipeCatalyst(new ItemStack(LCBlocks.LIGHTNING_INFUSER.get()), ModConts.INFUSION);
+        registration.addRecipeCatalyst(new ItemStack(LCBlocks.LIGHTNING_FURNACE.get()), mezz.jei.api.constants.RecipeTypes.SMELTING);
     }
 
 

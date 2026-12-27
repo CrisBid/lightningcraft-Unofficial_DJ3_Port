@@ -1,0 +1,25 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "tag": "c:dusts/electricium"
+  },
+  "cost": 50,
+  "result": {
+    "id": "lightningcraft:empowered_underpowder",
+    "count": 4
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:underpowder"
+    },
+    {
+      "item": "lightningcraft:underpowder"
+    },
+    {
+      "item": "lightningcraft:underpowder"
+    },
+    {
+      "item": "lightningcraft:underpowder"
+    }
+  ]
+}

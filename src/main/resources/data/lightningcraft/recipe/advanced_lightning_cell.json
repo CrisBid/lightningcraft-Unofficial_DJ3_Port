@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XAX",
+    "IBI",
+    "XAX"
+  ],
+  "key": {
+    "B": {
+      "item": "lightningcraft:lightning_cell"
+    },
+    "X": {
+      "tag": "c:rods/gold"
+    },
+    "I": {
+      "tag": "c:plates/skyfather"
+    },
+    "A": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:advanced_lightning_cell"
+  }
+}

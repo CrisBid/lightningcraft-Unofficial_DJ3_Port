@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XAX",
+    "IBI",
+    "XAX"
+  ],
+  "key": {
+    "B": {
+      "item": "lightningcraft:advanced_lightning_cell"
+    },
+    "X": {
+      "tag": "c:rods/skyfather"
+    },
+    "I": {
+      "tag": "c:plates/mystic"
+    },
+    "A": {
+      "tag": "c:plates/electricium"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:mystic_lightning_cell"
+  }
+}

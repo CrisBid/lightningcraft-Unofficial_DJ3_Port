@@ -1,0 +1,15 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:bricks"
+  },
+  "cost": 25,
+  "result": {
+    "id": "minecraft:nether_bricks"
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:demon_blood"
+    }
+  ]
+}

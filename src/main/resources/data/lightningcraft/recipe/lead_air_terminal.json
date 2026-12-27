@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " X ",
+    "PIP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/lead"
+    },
+    "X": {
+      "tag": "c:rods/lead"
+    },
+    "P": {
+      "tag": "c:plates/lead"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lead_air_terminal"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ]
+}

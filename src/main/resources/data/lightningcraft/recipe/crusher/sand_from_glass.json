@@ -1,0 +1,9 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:glass_blocks/colorless"
+  },
+  "result": {
+    "id": "minecraft:sand"
+  }
+}

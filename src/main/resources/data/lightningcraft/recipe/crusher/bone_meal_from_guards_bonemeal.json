@@ -1,0 +1,10 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "item": "lightningcraft:guards_bonemeal"
+  },
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 2
+  }
+}

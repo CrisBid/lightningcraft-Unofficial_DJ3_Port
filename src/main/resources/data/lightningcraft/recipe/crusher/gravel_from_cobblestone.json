@@ -1,0 +1,9 @@
+{
+  "type": "lightningcraft:crusher",
+  "ingredient": {
+    "tag": "c:cobblestones"
+  },
+  "result": {
+    "id": "minecraft:gravel"
+  }
+}

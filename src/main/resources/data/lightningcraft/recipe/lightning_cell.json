@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XAX",
+    "IBI",
+    "XAX"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/gold"
+    },
+    "X": {
+      "tag": "c:rods/iron"
+    },
+    "I": {
+      "tag": "c:plates/electricium"
+    },
+    "A": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_cell"
+  }
+}

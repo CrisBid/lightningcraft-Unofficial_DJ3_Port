@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " X ",
+    "PIP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "X": {
+      "tag": "c:rods/gold"
+    },
+    "P": {
+      "tag": "c:plates/gold"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:gold_air_terminal"
+  }
+}

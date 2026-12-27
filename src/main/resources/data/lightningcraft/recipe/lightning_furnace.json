@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XCX",
+    "XAX",
+    "XIX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:cobblestones"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "A": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_furnace"
+  }
+}
