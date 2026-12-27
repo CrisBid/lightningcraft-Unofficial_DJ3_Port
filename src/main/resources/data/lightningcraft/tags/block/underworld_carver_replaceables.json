@@ -1,0 +1,15 @@
+{
+  "values": [
+    "lightningcraft:understone",
+    "lightningcraft:corrupt_stone",
+    "lightningcraft:undersand",
+    "minecraft:stone",
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:ice",
+    "lightningcraft:underworld_iron_ore",
+    "lightningcraft:underworld_gold_ore",
+    "lightningcraft:underworld_diamond_ore",
+    "lightningcraft:underworld_emerald_ore"
+  ]
+}

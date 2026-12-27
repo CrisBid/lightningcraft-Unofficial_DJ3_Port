@@ -64,6 +64,9 @@
     "lightningcraft:lightning_breaker",
     "lightningcraft:lightning_miner",
     "lightningcraft:rf_provider",
-    "lightningcraft:rf_receiver"
+    "lightningcraft:rf_receiver",
+    "lightningcraft:underworld_cannon",
+    "lightningcraft:lightning_cannon",
+    "lightningcraft:elite_lightning_cannon"
   ]
 }

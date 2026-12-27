@@ -40,4 +40,6 @@ public class LCMenu {
             () -> IMenuTypeExtension.create((id, inv, buf) -> com.rumaruka.lc.common.menu.LCInfoMenu.energyClient(true, id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<com.rumaruka.lc.common.menu.LCInfoMenu>> RF_RECEIVER = CONTAINERS.register("rf_receiver",
             () -> IMenuTypeExtension.create((id, inv, buf) -> com.rumaruka.lc.common.menu.LCInfoMenu.energyClient(false, id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<com.rumaruka.lc.common.menu.CannonMenu>> CANNON = CONTAINERS.register("lightning_cannon",
+            () -> IMenuTypeExtension.create((id, inv, buf) -> com.rumaruka.lc.common.menu.CannonMenu.client(id, inv)));
 }

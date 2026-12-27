@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "SGS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "lightningcraft:empowered_underpowder"
+    },
+    "S": {
+      "item": "lightningcraft:undersand"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_tnt"
+  }
+}

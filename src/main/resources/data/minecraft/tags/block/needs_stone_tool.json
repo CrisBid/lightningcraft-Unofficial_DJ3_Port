@@ -1,5 +1,8 @@
 {
   "values": [
-    "lightningcraft:underworld_iron_ore"
+    "lightningcraft:underworld_iron_ore",
+    "lightningcraft:underworld_cannon",
+    "lightningcraft:lightning_cannon",
+    "lightningcraft:elite_lightning_cannon"
   ]
 }

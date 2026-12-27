@@ -28,11 +28,18 @@ public class ClientSetup {
         event.register(LCMenu.WIRELESS_RECEIVER.get(), com.rumaruka.lc.common.screen.LCInfoScreen::new);
         event.register(LCMenu.RF_PROVIDER.get(), com.rumaruka.lc.common.screen.LCInfoScreen::new);
         event.register(LCMenu.RF_RECEIVER.get(), com.rumaruka.lc.common.screen.LCInfoScreen::new);
+        event.register(LCMenu.CANNON.get(), com.rumaruka.lc.common.screen.CannonScreen::new);
     }
 
     @SubscribeEvent
     public static void entityRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.rumaruka.lc.init.LCEntity.HELPER_ZOMBIE.get(), net.minecraft.client.renderer.entity.ZombieRenderer::new);
+        com.rumaruka.lc.client.UnderworldRenderers.renderers(event);
+    }
+
+    @SubscribeEvent
+    public static void entityLayers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        com.rumaruka.lc.client.UnderworldRenderers.layers(event);
     }
 
     @SubscribeEvent

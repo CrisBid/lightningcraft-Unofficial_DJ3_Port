@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "TGT",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "lightningcraft:divine_underpowder"
+    },
+    "S": {
+      "item": "lightningcraft:lightning_tnt"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:mystic_tnt"
+  }
+}

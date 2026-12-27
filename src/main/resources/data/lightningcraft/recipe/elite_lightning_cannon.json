@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EQE",
+    "ICI",
+    "EDE"
+  ],
+  "key": {
+    "C": {
+      "item": "lightningcraft:lightning_cannon"
+    },
+    "I": {
+      "tag": "c:rods/mystic"
+    },
+    "E": {
+      "tag": "c:rods/skyfather"
+    },
+    "Q": {
+      "item": "lightningcraft:lightning_upgrade"
+    },
+    "D": {
+      "tag": "c:dusts/mystic"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:elite_lightning_cannon"
+  }
+}

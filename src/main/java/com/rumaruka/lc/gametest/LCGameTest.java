@@ -568,4 +568,398 @@ public class LCGameTest {
         helper.assertTrue(club.getDamageValue() == 2, "durabilidade: " + club.getDamageValue());
         helper.succeed();
     }
+
+    // ------------------------------------------------------------ fase 4a: Underworld
+
+    /**
+     * O tipo de dimensão, o bioma, os noise settings e as features da Underworld carregam do datapack.
+     * O GameTestServer cria o mundo só com o preset flat (sem dimensões de datapack), então a dimensão em si
+     * não existe aqui; o terreno é testado em underworldTerrain.
+     */
+    @GameTest(template = "dj3_empty")
+    public static void underworldRegistry(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var type = access.registryOrThrow(Registries.DIMENSION_TYPE).get(com.rumaruka.lc.init.LCWorld.UNDERWORLD_TYPE);
+        helper.assertTrue(type != null, "sem tipo de dimensão");
+        helper.assertTrue(!type.hasSkyLight() && type.hasCeiling() && type.height() == 256 && !type.bedWorks() && type.coordinateScale() == 1.0,
+                "tipo de dimensão errado");
+        helper.assertTrue(access.registryOrThrow(Registries.BIOME).containsKey(com.rumaruka.lc.init.LCWorld.UNDERWORLD_BIOME), "sem bioma");
+        helper.assertTrue(access.registryOrThrow(Registries.NOISE_SETTINGS).containsKey(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, "underworld")), "sem noise settings");
+        List<String> missing = new ArrayList<>();
+        for (String f : List.of("underworld_iron_ore", "underworld_gold_ore", "underworld_diamond_ore", "underworld_emerald_ore",
+                "underworld_light", "underworld_tree", "ice_shrub", "underworld_spring")) {
+            if (!access.registryOrThrow(Registries.PLACED_FEATURE).containsKey(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, f))) missing.add(f);
+        }
+        helper.assertTrue(missing.isEmpty(), "features ausentes: " + missing);
+        helper.assertTrue(com.rumaruka.lc.init.LCWorld.UNDERWORLD_PORTAL_POI.get().is(LCBlocks.UNDER_PORTAL.get().defaultBlockState()), "POI do portal");
+        helper.succeed();
+    }
+
+    /** Gera ruído e superfície de chunks com os noise settings da Underworld, sem precisar da dimensão. */
+    @GameTest(template = "dj3_empty", timeoutTicks = 200)
+    public static void underworldTerrain(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var settings = access.registryOrThrow(Registries.NOISE_SETTINGS)
+                .getHolderOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, "underworld")));
+        var biomes = access.registryOrThrow(Registries.BIOME);
+        var gen = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(
+                new net.minecraft.world.level.biome.FixedBiomeSource(biomes.getHolderOrThrow(com.rumaruka.lc.init.LCWorld.UNDERWORLD_BIOME)), settings);
+        var random = net.minecraft.world.level.levelgen.RandomState.create(settings.value(), access.lookupOrThrow(Registries.NOISE), 12345L);
+        var height = net.minecraft.world.level.LevelHeightAccessor.create(0, 256);
+        var water = new net.minecraft.world.level.levelgen.Aquifer.FluidStatus(32, settings.value().defaultFluid());
+        java.util.Map<Block, Integer> counts = new java.util.HashMap<>();
+        for (int c = 0; c < 4; c++) {
+            var pos = new net.minecraft.world.level.ChunkPos(c * 7, c * 3);
+            var chunk = new net.minecraft.world.level.chunk.ProtoChunk(pos, net.minecraft.world.level.chunk.UpgradeData.EMPTY, height, biomes, null);
+            var blender = net.minecraft.world.level.levelgen.blending.Blender.empty();
+            chunk.getOrCreateNoiseChunk(ch -> net.minecraft.world.level.levelgen.NoiseChunk.forChunk(ch, random,
+                    new net.minecraft.world.level.levelgen.Beardifier(new it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.world.level.levelgen.Beardifier.Rigid>().iterator(),
+                            new it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.world.level.levelgen.structure.pools.JigsawJunction>().iterator()),
+                    settings.value(), (x, y, z) -> water, blender));
+            var biomeHolder = biomes.getHolderOrThrow(com.rumaruka.lc.init.LCWorld.UNDERWORLD_BIOME);
+            chunk.fillBiomesFromNoise((bx, by, bz, sampler) -> biomeHolder, random.sampler());
+            chunk.setPersistedStatus(net.minecraft.world.level.chunk.status.ChunkStatus.BIOMES);
+            gen.fillFromNoise(blender, random, level.structureManager(), chunk).join();
+            chunk.setPersistedStatus(net.minecraft.world.level.chunk.status.ChunkStatus.NOISE);
+            gen.buildSurface(chunk, new net.minecraft.world.level.levelgen.WorldGenerationContext(gen, height), random, level.structureManager(),
+                    new net.minecraft.world.level.biome.BiomeManager(chunk, 0L), biomes, blender);
+            BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = 0; y < 256; y++) {
+                counts.merge(chunk.getBlockState(m.set(x, y, z)).getBlock(), 1, Integer::sum);
+            }
+            helper.assertTrue(chunk.getBlockState(new BlockPos(3, 0, 3)).is(net.minecraft.world.level.block.Blocks.BEDROCK), "sem bedrock no chão");
+            helper.assertTrue(chunk.getBlockState(new BlockPos(3, 255, 3)).is(net.minecraft.world.level.block.Blocks.BEDROCK), "sem bedrock no teto");
+        }
+        StringBuilder sb = new StringBuilder();
+        counts.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue())
+                .forEach(e -> sb.append(BuiltInRegistries.BLOCK.getKey(e.getKey()).getPath()).append('=').append(e.getValue()).append(' '));
+        LightningCraft.logger.info("[DJ3 port] Underworld, 4 chunks: {}", sb);
+        int understone = counts.getOrDefault(LCBlocks.UNDERSTONE.get(), 0);
+        int air = counts.getOrDefault(net.minecraft.world.level.block.Blocks.AIR, 0);
+        helper.assertTrue(understone > 4 * 16 * 16 * 60, "pouca understone: " + understone);
+        helper.assertTrue(air > 4 * 16 * 16 * 30, "pouco espaço aberto: " + air);
+        helper.assertTrue(counts.getOrDefault(net.minecraft.world.level.block.Blocks.NETHERRACK, 0) == 0, "netherrack na Underworld");
+        helper.succeed();
+    }
+
+    /** As features da Underworld (lanterna, arbusto de gelo, árvore, minério e fonte) põem os blocos certos. */
+    @GameTest(template = "dj3_box", timeoutTicks = 40)
+    public static void underworldFeatures(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var features = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var generator = level.getChunkSource().getGenerator();
+        var rand = net.minecraft.util.RandomSource.create(7L);
+        java.util.function.Function<String, net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> cf =
+                id -> features.get(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, id));
+        var understone = LCBlocks.UNDERSTONE.get().defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        java.util.function.Consumer<net.minecraft.world.level.block.state.BlockState> floor = st -> {
+            for (int x = 0; x < 6; x++) for (int z = 0; z < 6; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), st);
+                for (int y = 2; y < 5; y++) helper.setBlock(new BlockPos(x, y, z), air);
+            }
+        };
+        java.util.function.Function<Block, Integer> count = b -> {
+            int n = 0;
+            for (BlockPos p : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(5, 12, 5)))) {
+                if (level.getBlockState(p).is(b)) n++;
+            }
+            return n;
+        };
+
+        floor.accept(understone);
+        cf.apply("underworld_light").place(level, generator, rand, helper.absolutePos(new BlockPos(3, 2, 3)));
+        helper.assertTrue(count.apply(LCBlocks.UNDERWORLD_LANTERN.get()) > 0, "a lanterna não apareceu");
+
+        floor.accept(understone);
+        helper.assertTrue(cf.apply("ice_shrub").place(level, generator, rand, helper.absolutePos(new BlockPos(3, 4, 3))), "arbusto de gelo falhou");
+        helper.assertTrue(count.apply(net.minecraft.world.level.block.Blocks.PACKED_ICE) >= 6, "pouco gelo");
+
+        // A caixa de teste tem teto de barreira em y=6; a árvore (7 a 9 de altura) nasce longe dela.
+        BlockPos treeAt = helper.absolutePos(new BlockPos(3, 1, 3)).offset(2000, 0, -2000);
+        for (BlockPos p : BlockPos.betweenClosed(treeAt.offset(-3, 0, -3), treeAt.offset(3, 0, 3))) {
+            level.setBlock(p, net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+        }
+        helper.assertTrue(cf.apply("underworld_tree").place(level, generator, rand, treeAt.above()), "a árvore não nasceu");
+        int logs = 0, leaves = 0;
+        for (BlockPos p : BlockPos.betweenClosed(treeAt.offset(-3, 1, -3), treeAt.offset(3, 12, 3))) {
+            if (level.getBlockState(p).is(LCBlocks.UNDERWOOD_LOG.get())) logs++;
+            if (level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.OAK_LEAVES)) leaves++;
+        }
+        helper.assertTrue(logs >= 6 && leaves > 10, "árvore incompleta: " + logs + " troncos, " + leaves + " folhas");
+
+        for (int x = 0; x < 6; x++) for (int y = 1; y < 5; y++) for (int z = 0; z < 6; z++) helper.setBlock(new BlockPos(x, y, z), understone);
+        cf.apply("underworld_iron_ore").place(level, generator, rand, helper.absolutePos(new BlockPos(3, 2, 3)));
+        helper.assertTrue(count.apply(LCBlocks.UNDERWORLD_IRON_ORE.get()) > 0, "sem minério");
+
+        for (int x = 0; x < 6; x++) for (int y = 1; y < 5; y++) for (int z = 0; z < 6; z++) helper.setBlock(new BlockPos(x, y, z), understone);
+        BlockPos spring = new BlockPos(2, 3, 2);
+        helper.setBlock(spring, air);
+        helper.setBlock(spring.below(), air);
+        helper.assertTrue(cf.apply("underworld_spring").place(level, generator, rand, helper.absolutePos(spring)), "a fonte não apareceu");
+        helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.WATER, spring);
+        helper.succeed();
+    }
+
+    /**
+     * A Underworld Charge acende uma moldura de Demonstone 4x4 (o portal entra no POI), o forcer cria um portal
+     * novo com moldura de Demonstone e o reencontra, e quebrar a moldura apaga o portal aceso.
+     */
+    @GameTest(template = "dj3_box", timeoutTicks = 100)
+    public static void portalIgnite(GameTestHelper helper) {
+        var demon = LCBlocks.DEMONSTONE.get().defaultBlockState();
+        for (int x = 1; x <= 4; x++) {
+            for (int y = 1; y <= 4; y++) {
+                if (x == 1 || x == 4 || y == 1 || y == 4) helper.setBlock(new BlockPos(x, y, 2), demon);
+            }
+        }
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack charge = new ItemStack(LCItems.UNDERWORLD_CHARGE.get(), 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, charge);
+        BlockPos bottom = helper.absolutePos(new BlockPos(2, 1, 2));
+        var hit = new BlockHitResult(Vec3.atCenterOf(bottom).add(0, 0.5, 0), Direction.UP, bottom, false);
+        charge.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        for (int x = 2; x <= 3; x++) for (int y = 2; y <= 3; y++) helper.assertBlockPresent(LCBlocks.UNDER_PORTAL.get(), new BlockPos(x, y, 2));
+        helper.assertTrue(charge.getCount() == 1, "a carga não foi gasta");
+
+        var level = helper.getLevel();
+        var inside = helper.absolutePos(new BlockPos(2, 2, 2));
+        var found = com.rumaruka.lc.common.world.UnderworldPortalForcer.findClosest(level, inside);
+        helper.assertTrue(found.isPresent() && found.get().distManhattan(inside) <= 2, "o portal aceso não entrou no POI: " + found);
+
+        BlockPos far = inside.offset(3000, 0, 3000);
+        var made = com.rumaruka.lc.common.world.UnderworldPortalForcer.createPortal(level, far, Direction.Axis.X);
+        helper.assertTrue(made.isPresent(), "o forcer não criou o portal");
+        BlockPos corner = made.get().minCorner;
+        helper.assertTrue(level.getBlockState(corner).is(LCBlocks.UNDER_PORTAL.get()), "portal criado sem bloco de portal");
+        helper.assertTrue(level.getBlockState(corner.below()).is(LCBlocks.DEMONSTONE.get()), "moldura criada não é de Demonstone");
+        var refound = com.rumaruka.lc.common.world.UnderworldPortalForcer.findClosest(level, far);
+        helper.assertTrue(refound.isPresent() && refound.get().distManhattan(corner) <= 4, "não reencontrou o portal criado: " + refound);
+
+        helper.setBlock(new BlockPos(1, 2, 2), net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeedWhen(() -> {
+            for (int x = 2; x <= 3; x++) for (int y = 2; y <= 3; y++) helper.assertBlockNotPresent(LCBlocks.UNDER_PORTAL.get(), new BlockPos(x, y, 2));
+        });
+    }
+
+    // ---------------------------------------------------------------- Fase 4b
+
+    /** Mobs, atributos, ovos, TNTs, canhões, damage type e os spawns do bioma. */
+    @GameTest(template = "dj3_empty")
+    public static void underworldMobsRegistry(GameTestHelper helper) {
+        List<EntityType<? extends net.minecraft.world.entity.LivingEntity>> mobs = List.of(
+                com.rumaruka.lc.init.LCEntity.DEMON_SOLDIER.get(), com.rumaruka.lc.init.LCEntity.UNDERWORLD_CREEPER.get(),
+                com.rumaruka.lc.init.LCEntity.UNDERWORLD_SKELETON.get(), com.rumaruka.lc.init.LCEntity.UNDERWORLD_SILVERFISH.get(),
+                com.rumaruka.lc.init.LCEntity.UNDERWORLD_SLIME.get(), com.rumaruka.lc.init.LCEntity.UNDERWORLD_GHAST.get());
+        var server = helper.getLevel().getServer();
+        for (var type : mobs) {
+            helper.assertTrue(net.minecraft.world.entity.ai.attributes.DefaultAttributes.hasSupplier(type), "sem atributos: " + type);
+            if (type != com.rumaruka.lc.init.LCEntity.UNDERWORLD_SILVERFISH.get())
+                helper.assertTrue(server.reloadableRegistries().getLootTable(type.getDefaultLootTable()) != LootTable.EMPTY, "sem loot: " + type);
+        }
+        helper.assertTrue(LCItems.SPAWN_EGGS.size() == 6, "ovos: " + LCItems.SPAWN_EGGS.size());
+        for (var egg : LCItems.SPAWN_EGGS) helper.assertTrue(egg.get().getType(new ItemStack(egg.get())) != null, "ovo sem tipo: " + egg.getId());
+        var access = helper.getLevel().registryAccess();
+        helper.assertTrue(access.registryOrThrow(Registries.DAMAGE_TYPE).getHolder(com.rumaruka.lc.common.entities.ElectricAttack.CANNON).isPresent(),
+                "sem damage type lightningcraft:cannon");
+        var biome = access.registryOrThrow(Registries.BIOME).getOrThrow(com.rumaruka.lc.init.LCWorld.UNDERWORLD_BIOME);
+        var spawns = biome.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap();
+        helper.assertTrue(spawns.stream().anyMatch(d -> d.type == com.rumaruka.lc.init.LCEntity.DEMON_SOLDIER.get()), "bioma sem Demon Soldier");
+        helper.assertTrue(spawns.stream().anyMatch(d -> d.type == com.rumaruka.lc.init.LCEntity.UNDERWORLD_GHAST.get()), "bioma sem Underghast");
+        RecipeManager manager = helper.getLevel().getRecipeManager();
+        for (String id : List.of("lightning_tnt", "mystic_tnt", "lightning_cannon", "elite_lightning_cannon"))
+            helper.assertTrue(manager.byKey(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, id)).isPresent(), "sem receita " + id);
+        helper.assertTrue(LCBlocks.CANNONS.size() == 3, "canhões: " + LCBlocks.CANNONS.size());
+        helper.succeed();
+    }
+
+    /** Fora da Underworld o demônio não ataca sozinho; revida quem bate e larga o alvo com Demon Warding. */
+    @GameTest(template = "dj3_box", timeoutTicks = 200)
+    public static void demonSoldierTargets(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1000, 4));
+        player.moveTo(helper.absoluteVec(new Vec3(4.5, 1, 4.5)));
+        var demon = helper.spawn(com.rumaruka.lc.init.LCEntity.DEMON_SOLDIER.get(), new BlockPos(1, 1, 1));
+        float[] healthAtWarding = {0};
+        helper.startSequence()
+                .thenExecuteAfter(10, () -> {
+                    helper.assertTrue(demon.getTarget() == null, "atacou sem ser provocado fora da Underworld: " + demon.getTarget());
+                    demon.hurt(player.damageSources().playerAttack(player), 1f);
+                    helper.assertTrue(demon.getTarget() == player, "não revidou");
+                    demon.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.rumaruka.lc.init.LCEffects.DEMON_WARDING, 400));
+                    healthAtWarding[0] = demon.getHealth();
+                })
+                .thenWaitUntil(() -> helper.assertTrue(demon.getTarget() == null, "Demon Warding não tirou o alvo"))
+                .thenWaitUntil(() -> helper.assertTrue(demon.getHealth() < healthAtWarding[0], "Demon Warding não feriu o demônio"))
+                .thenSucceed();
+    }
+
+    /** Undercreep com raio 6; Underslime se divide no mesmo tipo. */
+    @GameTest(template = "dj3_box", timeoutTicks = 40)
+    public static void underworldMobTraits(GameTestHelper helper) {
+        var creeper = helper.spawn(com.rumaruka.lc.init.LCEntity.UNDERWORLD_CREEPER.get(), new BlockPos(1, 1, 1));
+        helper.assertTrue(creeper.explosionRadius == 6, "raio do creeper: " + creeper.explosionRadius);
+        creeper.discard();
+        var slime = helper.spawn(com.rumaruka.lc.init.LCEntity.UNDERWORLD_SLIME.get(), new BlockPos(3, 1, 3));
+        slime.setSize(2, true);
+        helper.assertTrue(!slime.fireImmune(), "Underslime imune a fogo");
+        slime.setHealth(0);
+        slime.remove(net.minecraft.world.entity.Entity.RemovalReason.KILLED);
+        helper.succeedWhen(() -> helper.assertEntityPresent(com.rumaruka.lc.init.LCEntity.UNDERWORLD_SLIME.get()));
+    }
+
+    /** Acender a Lightning TNT cria a TNT do mod com pavio de 1 s e a variante certa. */
+    @GameTest(template = "dj3_box")
+    public static void underTntPrimes(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, LCBlocks.LIGHTNING_TNT.get());
+        var abs = helper.absolutePos(pos);
+        var level = helper.getLevel();
+        LCBlocks.LIGHTNING_TNT.get().onCaughtFire(level.getBlockState(abs), level, abs, null, null);
+        var found = level.getEntitiesOfClass(com.rumaruka.lc.common.entities.LCPrimedTnt.class, new net.minecraft.world.phys.AABB(abs).inflate(2));
+        helper.assertTrue(found.size() == 1, "TNTs ativadas: " + found.size());
+        var tnt = found.get(0);
+        int fuse = tnt.getFuse();
+        var kind = tnt.kind();
+        var shown = tnt.getBlockState();
+        found.forEach(net.minecraft.world.entity.Entity::discard);
+        helper.assertTrue(fuse == 20, "pavio: " + fuse);
+        helper.assertTrue(kind == com.rumaruka.lc.common.blocks.UnderTntBlock.Kind.LIGHTNING, "variante: " + kind);
+        helper.assertTrue(shown.is(LCBlocks.LIGHTNING_TNT.get()), "bloco mostrado: " + shown);
+        helper.succeed();
+    }
+
+    /** Elite Lightning Cannon no modo "só monstros": gasta 10 LE e mata o zumbi com o tiro elétrico. */
+    @GameTest(template = "dj3_box", timeoutTicks = 200)
+    public static void cannonShootsMobs(GameTestHelper helper) {
+        LightningCellBE cell = chargedCell(helper, new BlockPos(1, 1, 2), 100);
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, LCBlocks.CANNONS.get(2).get());
+        com.rumaruka.lc.common.tiles.CannonBE cannon = helper.getBlockEntity(pos);
+        cannon.rotateMode();
+        helper.assertTrue(cannon.mode == com.rumaruka.lc.common.tiles.CannonBE.Mode.MOBS, "modo: " + cannon.mode);
+        var zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 1, 4));
+        var cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 1));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!zombie.isAlive(), "o zumbi sobreviveu (vida " + zombie.getHealth() + ")");
+            helper.assertTrue(cell.getStoredPower() <= 90 + 1e-6, "LE na cell: " + cell.getStoredPower());
+            helper.assertTrue(cow.isAlive() && cow.getHealth() == cow.getMaxHealth(), "atirou na vaca no modo só monstros");
+        });
+    }
+
+    // ---------------------------------------------------------------- Fase 4c
+
+    private static ResourceLocation lcId(String path) {
+        return ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, path);
+    }
+
+    /** As 3 estruturas, os structure sets, os templates (com baús e spawners) e as loot tables dos baús. */
+    @GameTest(template = "dj3_empty")
+    public static void underworldStructuresRegistry(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var manager = level.getStructureManager();
+        for (var kind : com.rumaruka.lc.common.world.UnderworldStructure.Kind.values()) {
+            String id = "underworld_" + kind.id;
+            var structure = access.registryOrThrow(Registries.STRUCTURE).get(lcId(id));
+            helper.assertTrue(structure instanceof com.rumaruka.lc.common.world.UnderworldStructure u && u.kind == kind, "estrutura " + id + ": " + structure);
+            helper.assertTrue(access.registryOrThrow(Registries.STRUCTURE_SET).containsKey(lcId(id)), "sem structure set " + id);
+            var template = manager.get(kind.template());
+            helper.assertTrue(template.isPresent(), "sem template " + id);
+            var size = template.get().getSize();
+            helper.assertTrue(size.getX() == kind.sizeX && size.getZ() == kind.sizeZ && size.getY() >= kind.sizeY, id + " com tamanho " + size);
+            String table = "lightningcraft:chests/" + id;
+            helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(table)))
+                    != LootTable.EMPTY, "sem loot table " + table);
+        }
+        helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, lcId("chests/underworld_rampart_center")))
+                != LootTable.EMPTY, "sem loot do baú do meio da Rampart");
+        helper.succeed();
+    }
+
+    /** Coloca os 3 templates longe da caixa e confere baús com loot, spawners e blocos principais; a Tower girada fica no mesmo quadrado. */
+    @GameTest(template = "dj3_empty", timeoutTicks = 100)
+    public static void underworldStructuresPlace(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var base = helper.absolutePos(BlockPos.ZERO).offset(5000, 0, 5000);
+        int i = 0;
+        for (var kind : com.rumaruka.lc.common.world.UnderworldStructure.Kind.values()) {
+            BlockPos origin = base.offset(i++ * 128, 0, 0);
+            var rotation = kind.rotates ? net.minecraft.world.level.block.Rotation.CLOCKWISE_90 : net.minecraft.world.level.block.Rotation.NONE;
+            var settings = com.rumaruka.lc.common.world.UnderworldStructurePiece.settings(kind, rotation);
+            var template = level.getStructureManager().getOrCreate(kind.template());
+            var box = template.getBoundingBox(settings, origin);
+            helper.assertTrue(box.minX() == origin.getX() && box.minZ() == origin.getZ(), kind + " girada saiu do quadrado: " + box);
+            template.placeInWorld(level, origin, origin, settings, level.random, 2);
+            int chests = 0, spawners = 0, bricks = 0;
+            for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                var st = level.getBlockState(p);
+                if (level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c) {
+                    helper.assertTrue(c.getLootTable() != null, kind + ": baú sem loot table em " + p);
+                    chests++;
+                }
+                if (level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity sp) {
+                    var e = sp.getSpawner().getOrCreateDisplayEntity(level, p);
+                    helper.assertTrue(e != null, kind + ": spawner vazio em " + p);
+                    spawners++;
+                }
+                if (st.is(LCBlocks.THUNDERSTONE_BRICKS.get()) || st.is(LCBlocks.UNDERSTONE_BRICKS.get()) || st.is(LCBlocks.DEMONSTONE_BRICKS.get())) bricks++;
+            }
+            int[] expected = switch (kind) {
+                case TOWER -> new int[]{4, 3};
+                case WATER_TEMPLE -> new int[]{1, 1};
+                case RAMPART -> new int[]{5, 5};
+            };
+            LightningCraft.logger.info("[DJ3 port] {}: {} baús, {} spawners, {} tijolos", kind, chests, spawners, bricks);
+            helper.assertTrue(chests == expected[0], kind + ": baús " + chests);
+            helper.assertTrue(spawners == expected[1], kind + ": spawners " + spawners);
+            helper.assertTrue(bricks > 100, kind + ": poucos tijolos " + bricks);
+        }
+        helper.succeed();
+    }
+
+    /** Com o terreno da Underworld, cada estrutura acha lugar em pelo menos um dos chunks testados. */
+    @GameTest(template = "dj3_empty", timeoutTicks = 400)
+    public static void underworldStructureSites(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var settings = access.registryOrThrow(Registries.NOISE_SETTINGS)
+                .getHolderOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS, lcId("underworld")));
+        var biomes = access.registryOrThrow(Registries.BIOME);
+        var gen = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(
+                new net.minecraft.world.level.biome.FixedBiomeSource(biomes.getHolderOrThrow(com.rumaruka.lc.init.LCWorld.UNDERWORLD_BIOME)), settings);
+        var random = net.minecraft.world.level.levelgen.RandomState.create(settings.value(), access.lookupOrThrow(Registries.NOISE), 12345L);
+        var height = net.minecraft.world.level.LevelHeightAccessor.create(0, 256);
+        StringBuilder sb = new StringBuilder();
+        List<String> missing = new ArrayList<>();
+        for (var kind : com.rumaruka.lc.common.world.UnderworldStructure.Kind.values()) {
+            var cols = new com.rumaruka.lc.common.world.UnderworldStructure.Columns(gen, height, random);
+            int tried = 0, found = 0, first = -1;
+            for (int cx = 0; cx < 20 && found < 5; cx++) {
+                for (int cz = 0; cz < 20 && found < 5; cz++) {
+                    tried++;
+                    var y = com.rumaruka.lc.common.world.UnderworldStructure.findY(kind, cols, cx * 16 * 7, cz * 16 * 7);
+                    if (y.isPresent()) {
+                        found++;
+                        if (kind == com.rumaruka.lc.common.world.UnderworldStructure.Kind.TOWER) {
+                            // Do chão ao topo, no centro da Tower: no máximo 10% de rocha.
+                            int rock = 0;
+                            for (int dy = 2; dy <= kind.sizeY; dy++)
+                                if (!gen.getBaseColumn(cx * 16 * 7 + 5, cz * 16 * 7 + 5, height, random).getBlock(y.getAsInt() + dy).isAir()) rock++;
+                            helper.assertTrue(rock <= 3, "Tower com rocha no meio: " + rock + " blocos em y " + y.getAsInt());
+                        }
+                        if (first < 0) first = y.getAsInt();
+                    }
+                }
+            }
+            sb.append(kind).append(": ").append(found).append('/').append(tried).append(" (y ").append(first).append(") ");
+            if (found == 0) missing.add(kind.toString());
+            if (kind == com.rumaruka.lc.common.world.UnderworldStructure.Kind.WATER_TEMPLE && found > 0)
+                helper.assertTrue(first == 31, "templo fora do nível do mar: " + first);
+        }
+        LightningCraft.logger.info("[DJ3 port] lugares das estruturas: {}", sb);
+        helper.assertTrue(missing.isEmpty(), "sem lugar para " + missing + " — " + sb);
+        helper.succeed();
+    }
 }

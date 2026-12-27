@@ -92,8 +92,15 @@ public class LCItems {
     public static final DeferredItem<Item> EMERALD_DUST = simple("emerald_dust");
     public static final DeferredItem<Item> QUARTZ_DUST = simple("quartz_dust");
     public static final DeferredItem<com.rumaruka.lc.common.items.LightningUpgradeItem> LIGHTNING_UPGRADE = register("lightning_upgrade", () -> new com.rumaruka.lc.common.items.LightningUpgradeItem(new Item.Properties()));
-    public static final DeferredItem<Item> DEMON_BLOOD = simple("demon_blood", Rarity.RARE, false);
-    public static final DeferredItem<Item> UNDERWORLD_CHARGE = simple("underworld_charge", Rarity.RARE, false);
+    public static final DeferredItem<Item> DEMON_BLOOD = register("demon_blood", () -> new Item(new Item.Properties().rarity(Rarity.RARE)) {
+        @Override
+        public void appendHoverText(ItemStack stack, TooltipContext ctx, List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+            tooltip.add(net.minecraft.network.chat.Component.translatable(getDescriptionId() + ".desc")
+                    .withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.ITALIC));
+        }
+    });
+    public static final DeferredItem<com.rumaruka.lc.common.items.UnderworldChargeItem> UNDERWORLD_CHARGE = register("underworld_charge",
+            () -> new com.rumaruka.lc.common.items.UnderworldChargeItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final DeferredItem<Item> GUARDS_BONE = simple("guards_bone", Rarity.RARE, false);
     public static final DeferredItem<Item> GUARDS_BONEMEAL = simple("guards_bonemeal", Rarity.RARE, false);
     public static final DeferredItem<Item> ENSORCELLED_CORE = simple("ensorcelled_core", Rarity.RARE, true);
@@ -178,6 +185,23 @@ public class LCItems {
     /** Só usado como ícone (aba criativa e JEI). */
     public static final DeferredItem<com.rumaruka.lc.common.items.WirelessMarkerItem> WIRELESS_MARKER = register("wireless_marker",
             () -> new com.rumaruka.lc.common.items.WirelessMarkerItem(new Item.Properties()));
+
+    // ---- Fase 4b: ovos dos mobs da Underworld (cores do original) ----
+    public static final List<DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem>> SPAWN_EGGS = new ArrayList<>();
+    private static DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> egg(String name,
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type, int bg, int fg) {
+        var e = register(name + "_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, bg, fg, new Item.Properties()));
+        SPAWN_EGGS.add(e);
+        return e;
+    }
+    static {
+        egg("demon_soldier", LCEntity.DEMON_SOLDIER, 0x282828, 0xE07220);
+        egg("underworld_slime", LCEntity.UNDERWORLD_SLIME, 0x002040, 0x20A0D3);
+        egg("underworld_skeleton", LCEntity.UNDERWORLD_SKELETON, 0x006161, 0x40D3D3);
+        egg("underworld_silverfish", LCEntity.UNDERWORLD_SILVERFISH, 0x400000, 0xC02020);
+        egg("underworld_ghast", LCEntity.UNDERWORLD_GHAST, 0x282828, 0xC0C0C0);
+        egg("underworld_creeper", LCEntity.UNDERWORLD_CREEPER, 0x003C50, 0x40A0AF);
+    }
 
     public static final DeferredItem<Item> LIGHTNING = ITEMS.register("lightning", () -> new Item(new Item.Properties()));
 

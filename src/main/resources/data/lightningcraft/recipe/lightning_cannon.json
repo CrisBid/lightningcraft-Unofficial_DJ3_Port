@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ERE",
+    "ICI",
+    "ETE"
+  ],
+  "key": {
+    "C": {
+      "item": "lightningcraft:cannon_core"
+    },
+    "I": {
+      "tag": "c:rods/iron"
+    },
+    "E": {
+      "tag": "c:rods/electricium"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:lightning_cannon"
+  }
+}

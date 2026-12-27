@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lightningcraft:block/under_portal_ns"
+    },
+    "axis=z": {
+      "model": "lightningcraft:block/under_portal_ew"
+    }
+  }
+}

@@ -48,6 +48,7 @@ public class LightningCraft {
         LCGear.setup(bus);
         LCEffects.setup(bus);
         LCEntity.setup(bus);
+        LCWorld.setup(bus);
         LCLootModifiers.setup(bus);
         LCMenu.setup(bus);
         LCCreativeTabs.setup(bus);

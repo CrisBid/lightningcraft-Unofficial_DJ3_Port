@@ -131,6 +131,11 @@ public class LCBlocks {
     public static final DeferredBlock<ColoredFallingBlock> UNDERSAND = register("undersand", () -> new ColoredFallingBlock(
             new ColorRGBA(0x2b1f1f), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1f).sound(SoundType.SAND)));
 
+    // ---- Fase 4: portal da Underworld (sem item, inquebrável como no original) ----
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.UnderworldPortalBlock> UNDER_PORTAL = BLOCKS.register("under_portal",
+            () -> new com.rumaruka.lc.common.blocks.UnderworldPortalBlock(BlockBehaviour.Properties.of().noCollission().strength(-1f, 3600000f)
+                    .noLootTable().sound(SoundType.GLASS).lightLevel(s -> 11).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
     // ---- Energia LE (fase 2) ----
     private static BlockBehaviour.Properties machine(int light) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
@@ -203,4 +208,25 @@ public class LCBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
                     .strength(10f, 100f).lightLevel(st -> st.getValue(LightningMachineBlock.ACTIVE) ? 7 : 0),
             LCTiles.ENCH_REALLOCATOR, com.rumaruka.lc.common.tiles.machines.EnchReallocatorBE::new));
+
+    // ---- Fase 4b: TNTs da Underworld e canhões ----
+    private static BlockBehaviour.Properties tnt() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(10f, 5f).sound(SoundType.SAND).ignitedByLava();
+    }
+
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.UnderTntBlock> RAMPART_TNT = register("rampart_tnt",
+            () -> new com.rumaruka.lc.common.blocks.UnderTntBlock(com.rumaruka.lc.common.blocks.UnderTntBlock.Kind.RAMPART, tnt()));
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.UnderTntBlock> LIGHTNING_TNT = register("lightning_tnt",
+            () -> new com.rumaruka.lc.common.blocks.UnderTntBlock(com.rumaruka.lc.common.blocks.UnderTntBlock.Kind.LIGHTNING, tnt()));
+    public static final DeferredBlock<com.rumaruka.lc.common.blocks.UnderTntBlock> MYSTIC_TNT = register("mystic_tnt",
+            () -> new com.rumaruka.lc.common.blocks.UnderTntBlock(com.rumaruka.lc.common.blocks.UnderTntBlock.Kind.MYSTIC, tnt()));
+
+    public static final List<DeferredBlock<com.rumaruka.lc.common.blocks.CannonBlock>> CANNONS = new ArrayList<>();
+    static {
+        String[] ids = {"underworld_cannon", "lightning_cannon", "elite_lightning_cannon"};
+        for (int i = 0; i < ids.length; i++) {
+            int tier = i;
+            CANNONS.add(register(ids[i], () -> new com.rumaruka.lc.common.blocks.CannonBlock(tier, metal(MapColor.METAL).strength(5f, 150f).noOcclusion())));
+        }
+    }
 }

@@ -55,6 +55,9 @@ public class LCTiles {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.rumaruka.lc.common.tiles.machines.EnchReallocatorBE>> ENCH_REALLOCATOR = TILES.register("ench_reallocator",
             () -> BlockEntityType.Builder.of(com.rumaruka.lc.common.tiles.machines.EnchReallocatorBE::new, LCBlocks.ENCH_REALLOCATOR.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.rumaruka.lc.common.tiles.CannonBE>> CANNON = TILES.register("lightning_cannon",
+            () -> BlockEntityType.Builder.of(com.rumaruka.lc.common.tiles.CannonBE::new, LCBlocks.CANNONS.stream().map(b -> (Block) b.get()).toArray(Block[]::new)).build(null));
+
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, LIGHTNING_FURNACE.get(), LightningMachineBE::sidedHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, LIGHTNING_CRUSHER.get(), LightningMachineBE::sidedHandler);
