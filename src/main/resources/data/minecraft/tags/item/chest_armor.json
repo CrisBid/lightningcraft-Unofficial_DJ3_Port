@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_chestplate",
+    "lightningcraft:skyfather_chestplate",
+    "lightningcraft:mystic_chestplate",
+    "lightningcraft:kinetic_chestplate"
+  ]
+}

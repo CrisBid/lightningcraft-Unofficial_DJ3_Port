@@ -7,20 +7,23 @@ public class LCConfig {
     public static final LCConfig CONFIG;
     public static final ModConfigSpec CONFIG_SPEC;
 
-    public final ModConfigSpec.IntValue PER_USE_ENERGY;
-    public final ModConfigSpec.IntValue LOST_ENERGY;
     /** PORT (DJ3 1.21.1): RFtoLEConversion do original. Quantos FE valem 1 LE; o caminho FE → LE custa 10 vezes mais. */
     public final ModConfigSpec.IntValue FE_PER_LE;
     public final ModConfigSpec.IntValue MINER_MAX_RETRIES;
+    /** PORT (DJ3 1.21.1): autoSmelt e autoRepair do original. */
+    public final ModConfigSpec.BooleanValue AUTO_SMELT;
+    public final ModConfigSpec.BooleanValue AUTO_REPAIR;
 
 
     public LCConfig(ModConfigSpec.Builder builder) {
-        this.PER_USE_ENERGY = builder.defineInRange("Use Energy for Tools", 100, 10, 100_000);
-        this.LOST_ENERGY = builder.defineInRange("Lost Energy", 1000, 100, 100_000);
         this.FE_PER_LE = builder.comment("Quantos FE (RF) valem 1 LE. O RF Lightning Generator cobra 10 vezes isso por LE.")
                 .defineInRange("FE per LE", 50, 1, 10_000);
         this.MINER_MAX_RETRIES = builder.comment("Tentativas do Lightning Miner até achar um bloco para minerar, por operação.")
                 .defineInRange("Max Miner Block Search Retries", 256, 1, 4096);
+        this.AUTO_SMELT = builder.comment("A picareta, o machado e a pá de Skyfather e Mystic fundem o que quebram (agachado, não fundem).")
+                .define("Enable Skyfather Autosmelting", true);
+        this.AUTO_REPAIR = builder.comment("Os equipamentos Mystic se consertam sozinhos, 1 ponto a cada 5 segundos.")
+                .define("Enable Mystic Auto-repair", true);
     }
 
     static {

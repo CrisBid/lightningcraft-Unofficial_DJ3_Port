@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_pickaxe",
+    "lightningcraft:skyfather_pickaxe",
+    "lightningcraft:mystic_pickaxe",
+    "lightningcraft:kinetic_pickaxe"
+  ]
+}

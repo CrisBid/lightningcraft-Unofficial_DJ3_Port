@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "lightningcraft:item/item_magnet_3"
+    "layer0": "lightningcraft:item/item_magnet_4"
   }
 }

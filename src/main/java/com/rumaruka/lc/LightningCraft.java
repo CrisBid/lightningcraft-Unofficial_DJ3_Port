@@ -1,5 +1,10 @@
 package com.rumaruka.lc;
 
+import com.rumaruka.lc.common.items.gear.LCGear;
+import com.rumaruka.lc.init.LCEffects;
+import com.rumaruka.lc.init.LCEntity;
+import com.rumaruka.lc.init.LCLootModifiers;
+
 
 import com.rumaruka.lc.common.config.LCConfig;
 import com.rumaruka.lc.init.*;
@@ -40,6 +45,10 @@ public class LightningCraft {
         LCTiles.setup(bus);
         LCRecipes.setup(bus);
         LCItems.setup(bus);
+        LCGear.setup(bus);
+        LCEffects.setup(bus);
+        LCEntity.setup(bus);
+        LCLootModifiers.setup(bus);
         LCMenu.setup(bus);
         LCCreativeTabs.setup(bus);
         registerCompact();

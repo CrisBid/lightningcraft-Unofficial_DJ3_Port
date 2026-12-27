@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " X ",
+    "PXP",
+    " I "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/skyfather"
+    },
+    "I": {
+      "tag": "c:rods/skyfather"
+    },
+    "P": {
+      "tag": "c:plates/skyfather"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:skyfather_sword"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ICI",
+    "IBI",
+    "IRI"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/electricium"
+    },
+    "I": {
+      "tag": "c:rods/iron"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:battery_1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    "XIX",
+    " I "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/electricium"
+    },
+    "I": {
+      "tag": "c:rods/electricium"
+    },
+    "P": {
+      "tag": "c:plates/electricium"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:electricium_hammer"
+  }
+}

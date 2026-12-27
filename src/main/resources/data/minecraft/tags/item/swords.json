@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_sword",
+    "lightningcraft:electricium_hammer",
+    "lightningcraft:skyfather_sword",
+    "lightningcraft:skyfather_hammer",
+    "lightningcraft:mystic_sword",
+    "lightningcraft:mystic_hammer",
+    "lightningcraft:soul_sword",
+    "lightningcraft:zombie_sword",
+    "lightningcraft:feather_sword",
+    "lightningcraft:ender_sword",
+    "lightningcraft:blaze_sword",
+    "lightningcraft:ice_sword",
+    "lightningcraft:kinetic_sword"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IEE",
+    " ME",
+    "IEE"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "lightningcraft:item_magnet_2"
+    },
+    "E": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:item_magnet_3"
+  }
+}

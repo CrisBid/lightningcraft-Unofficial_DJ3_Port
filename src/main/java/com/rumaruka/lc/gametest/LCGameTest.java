@@ -127,7 +127,7 @@ public class LCGameTest {
         LightningCraft.logger.info("[DJ3 port] {} receitas de crusher, {} de infusion", crusher, infusion);
         helper.assertTrue(missing.isEmpty(), "receitas ausentes: " + missing);
         helper.assertTrue(crusher == 38, "esperava 38 receitas de crusher, veio " + crusher);
-        helper.assertTrue(infusion == 23, "esperava 23 receitas de infusion, veio " + infusion);
+        helper.assertTrue(infusion == 41, "esperava 41 receitas de infusion (23 da fase 2 + 18 da fase 3), veio " + infusion);
         helper.succeed();
     }
 
@@ -397,5 +397,175 @@ public class LCGameTest {
             helper.assertTrue(player.experienceLevel == 5, "níveis: " + player.experienceLevel);
             helper.assertTrue(Math.abs(cell.getStoredPower() - 45) < 1e-6, "LE na cell: " + cell.getStoredPower());
         });
+    }
+
+    // ------------------------------------------------------------------ fase 3
+
+    private static ItemStack gear(java.util.function.Supplier<? extends net.minecraft.world.item.Item> item) {
+        return new ItemStack(item.get());
+    }
+
+    /** Receitas, encantamentos e poções da fase 3. */
+    @GameTest(template = "dj3_empty")
+    public static void phase3Registry(GameTestHelper helper) {
+        RecipeManager manager = helper.getLevel().getRecipeManager();
+        List<String> missing = new ArrayList<>();
+        for (String id : List.of("golf_club", "golden_golf_club", "electricium_hammer", "electricium_sword", "electricium_pickaxe",
+                "electricium_boots", "skyfather_hammer", "skyfather_hoe", "skyfather_chestplate", "kinetic_sword", "kinetic_boots",
+                "battery_1", "battery_2", "battery_3", "item_magnet_1", "item_magnet_4", "infusion/soul_sword", "infusion/ice_sword",
+                "infusion/mystic_hammer", "infusion/mystic_boots", "infusion/demon_warding_potion", "infusion/long_demon_warding_potion")) {
+            if (manager.byKey(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, id)).isEmpty()) missing.add(id);
+        }
+        helper.assertTrue(missing.isEmpty(), "receitas ausentes: " + missing);
+        var enchants = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        helper.assertTrue(enchants.getHolder(com.rumaruka.lc.common.items.gear.LCGear.HAND_OF_THOR).isPresent(), "sem Hand of Thor");
+        helper.assertTrue(enchants.getHolder(com.rumaruka.lc.common.items.gear.LCGear.ELECTROSTATIC_AURA).isPresent(), "sem Electrostatic Aura");
+        helper.assertTrue(BuiltInRegistries.POTION.containsKey(ResourceLocation.fromNamespaceAndPath(LightningCraft.MODID, "long_demon_warding")), "sem poção");
+        long ours = manager.getRecipes().stream().filter(r -> r.id().getNamespace().equals(LightningCraft.MODID)).count();
+        LightningCraft.logger.info("[DJ3 port] fase 3: {} receitas no namespace", ours);
+        helper.succeed();
+    }
+
+    /** A poção de Demon Warding sai da Infusion Table a partir de uma poção mundana (ingrediente por componente). */
+    @GameTest(template = "dj3_empty")
+    public static void demonWardingInfusion(GameTestHelper helper) {
+        var mundane = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, net.minecraft.world.item.alchemy.Potions.MUNDANE);
+        var blood = new ItemStack(LCItems.DEMON_BLOOD.get());
+        var carrot = new ItemStack(Items.GOLDEN_CARROT);
+        var input = new com.rumaruka.lc.common.recipes.infusion.InfusionInput(mundane, blood, carrot, blood.copy(), carrot.copy());
+        var recipe = helper.getLevel().getRecipeManager().getRecipeFor(LCRecipes.INFUSION_TYPE.get(), input, helper.getLevel());
+        helper.assertTrue(recipe.isPresent(), "a poção mundana não casou com nenhuma receita");
+        ItemStack out = recipe.get().value().assemble(input, helper.getLevel().registryAccess());
+        var contents = out.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+        helper.assertTrue(contents != null && contents.is(com.rumaruka.lc.init.LCEffects.DEMON_WARDING_POTION), "resultado: " + out);
+        var water = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER);
+        var wrong = new com.rumaruka.lc.common.recipes.infusion.InfusionInput(water, blood, carrot, blood.copy(), carrot.copy());
+        helper.assertTrue(helper.getLevel().getRecipeManager().getRecipeFor(LCRecipes.INFUSION_TYPE.get(), wrong, helper.getLevel()).isEmpty(),
+                "a água casou com a receita da poção mundana");
+        helper.succeed();
+    }
+
+    /** Picareta Skyfather funde o minério; agachado ou com Electricium, não. Mystic conta Fortuna +2. */
+    @GameTest(template = "dj3_box")
+    public static void autoSmeltAndFortune(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var ore = net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState();
+        ItemStack sky = gear(LCItems.SKYFATHER.pickaxe);
+        player.setItemInHand(InteractionHand.MAIN_HAND, sky);
+        var drops = Block.getDrops(ore, level, pos, null, player, sky);
+        helper.assertTrue(drops.stream().anyMatch(s -> s.is(Items.IRON_INGOT)) && drops.stream().noneMatch(s -> s.is(Items.RAW_IRON)), "Skyfather: " + drops);
+        helper.assertTrue(sky.getDamageValue() > 0, "a autofundição não gastou a picareta");
+        player.setShiftKeyDown(true);
+        drops = Block.getDrops(ore, level, pos, null, player, sky);
+        helper.assertTrue(drops.stream().anyMatch(s -> s.is(Items.RAW_IRON)), "agachado: " + drops);
+        player.setShiftKeyDown(false);
+        ItemStack elec = gear(LCItems.ELECTRICIUM.pickaxe);
+        player.setItemInHand(InteractionHand.MAIN_HAND, elec);
+        drops = Block.getDrops(ore, level, pos, null, player, elec);
+        helper.assertTrue(drops.stream().anyMatch(s -> s.is(Items.RAW_IRON)), "Electricium: " + drops);
+        var fortune = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE);
+        int mystic = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(fortune, gear(LCItems.MYSTIC.pickaxe));
+        int skyF = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(fortune, sky);
+        helper.assertTrue(mystic == 2 && skyF == 0, "Fortuna: Mystic " + mystic + ", Skyfather " + skyF);
+        helper.succeed();
+    }
+
+    /** Blazing Sword põe fogo, Glacial Sword congela e Soul Sword rouba vida. */
+    @GameTest(template = "dj3_box", timeoutTicks = 40)
+    public static void specialSwords(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var blazeTarget = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(1, 1, 1));
+        var iceTarget = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(3, 1, 1));
+        var soulTarget = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(5, 1, 1));
+        player.setItemInHand(InteractionHand.MAIN_HAND, gear(LCItems.BLAZE_SWORD));
+        blazeTarget.hurt(player.damageSources().playerAttack(player), 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, gear(LCItems.ICE_SWORD));
+        iceTarget.hurt(player.damageSources().playerAttack(player), 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, gear(LCItems.SOUL_SWORD));
+        float before = soulTarget.getHealth();
+        soulTarget.hurt(player.damageSources().playerAttack(player), 1);
+        helper.assertTrue(blazeTarget.getRemainingFireTicks() > 20 * 60, "sem fogo: " + blazeTarget.getRemainingFireTicks());
+        helper.assertTrue(iceTarget.hasEffect(com.rumaruka.lc.init.LCEffects.FROZEN), "sem Frozen");
+        // 15% de 100 de vida + 1 de dano
+        helper.assertTrue(before - soulTarget.getHealth() > 15, "Soul Sword tirou só " + (before - soulTarget.getHealth()));
+        helper.succeed();
+    }
+
+    /** Kinetic: o golpe tira dano da bateria e a armadura completa bloqueia o dano com LE. */
+    @GameTest(template = "dj3_box", timeoutTicks = 40)
+    public static void kineticGear(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack battery = LCItems.BATTERIES.get(0).get().charged();
+        player.getInventory().setItem(9, battery);
+        var golem = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(2, 1, 2));
+        float before = golem.getHealth();
+        com.rumaruka.lc.common.items.gear.InventoryLE.hitEntity(golem, player, com.rumaruka.lc.common.items.gear.KineticGear.Sword.ATTACK_DAMAGE, true);
+        helper.assertTrue(Math.abs(before - golem.getHealth() - 10) < 1e-3, "dano: " + (before - golem.getHealth()));
+        helper.assertTrue(Math.abs(com.rumaruka.lc.common.items.gear.BatteryItem.getStored(battery) - 48) < 1e-9, "bateria: " + com.rumaruka.lc.common.items.gear.BatteryItem.getStored(battery));
+        var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < 4; i++) player.setItemSlot(slots[i], gear(LCItems.KINETIC_ARMOR.get(i)));
+        boolean hurt = player.hurt(player.damageSources().generic(), 5);
+        helper.assertTrue(!hurt && player.getHealth() == player.getMaxHealth(), "a armadura Kinetic não bloqueou");
+        helper.assertTrue(Math.abs(com.rumaruka.lc.common.items.gear.BatteryItem.getStored(battery) - 46.5) < 1e-9, "bateria depois do bloqueio: " + com.rumaruka.lc.common.items.gear.BatteryItem.getStored(battery));
+        helper.succeed();
+    }
+
+    /** Capacete Skyfather dá Visão Noturna; botas Skyfather têm passo e velocidade. */
+    @GameTest(template = "dj3_box", timeoutTicks = 60)
+    public static void skyArmor(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack helmet = gear(LCItems.SKYFATHER.helmet);
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, helmet);
+        ItemStack boots = gear(LCItems.MYSTIC.boots);
+        double[] step = {0};
+        boots.forEachModifier(net.minecraft.world.entity.EquipmentSlot.FEET, (attr, mod) -> {
+            if (attr.is(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT)) step[0] += mod.amount();
+        });
+        helper.assertTrue(Math.abs(step[0] - (2.03578 - 0.6)) < 1e-4, "passo das botas Mystic: " + step[0]);
+        helper.onEachTick(() -> helmet.inventoryTick(helper.getLevel(), player, 39, false));
+        helper.succeedWhen(() -> helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "sem Visão Noturna"));
+    }
+
+    /** Mystic conserta 1 ponto a cada 5 s; Kinetic a cada 44 ticks, por 1/50 LE. */
+    @GameTest(template = "dj3_empty")
+    public static void autoRepair(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack mystic = gear(LCItems.MYSTIC.pickaxe);
+        mystic.setDamageValue(5);
+        ItemStack kinetic = gear(LCItems.KINETIC_PICKAXE);
+        kinetic.setDamageValue(5);
+        ItemStack battery = LCItems.BATTERIES.get(0).get().charged();
+        player.getInventory().setItem(0, mystic);
+        player.getInventory().setItem(1, kinetic);
+        player.getInventory().setItem(2, battery);
+        player.tickCount = 100;
+        com.rumaruka.lc.common.events.GearEvents.onPlayerTick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
+        helper.assertTrue(mystic.getDamageValue() == 4, "Mystic: " + mystic.getDamageValue());
+        helper.assertTrue(kinetic.getDamageValue() == 5, "Kinetic consertou fora do tempo");
+        player.tickCount = 44 * 5;
+        com.rumaruka.lc.common.events.GearEvents.onPlayerTick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
+        helper.assertTrue(kinetic.getDamageValue() == 4, "Kinetic: " + kinetic.getDamageValue());
+        helper.assertTrue(Math.abs(com.rumaruka.lc.common.items.gear.BatteryItem.getStored(battery) - 49.98) < 1e-9, "bateria: " + com.rumaruka.lc.common.items.gear.BatteryItem.getStored(battery));
+        helper.succeed();
+    }
+
+    /** O taco de golfe chama um raio sobre o jogador e gasta 2 de durabilidade. */
+    @GameTest(template = "dj3_box", timeoutTicks = 40)
+    public static void golfClub(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 1, 2)));
+        player.moveTo(at.x, at.y, at.z);
+        ItemStack club = gear(LCItems.GOLF_CLUB);
+        player.setItemInHand(InteractionHand.MAIN_HAND, club);
+        club.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        var bolts = helper.getLevel().getEntitiesOfClass(LightningBolt.class, new net.minecraft.world.phys.AABB(at, at).inflate(2));
+        helper.assertTrue(bolts.size() == 1, "raios: " + bolts.size());
+        helper.assertTrue(com.rumaruka.lc.common.items.gear.LCEffect.isSummoner(bolts.get(0), player), "o raio não marcou quem o chamou");
+        helper.assertTrue(club.getDamageValue() == 2, "durabilidade: " + club.getDamageValue());
+        helper.succeed();
     }
 }

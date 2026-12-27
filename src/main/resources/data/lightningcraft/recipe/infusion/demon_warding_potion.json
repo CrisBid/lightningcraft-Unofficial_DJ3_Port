@@ -1,0 +1,35 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "type": "neoforge:components",
+    "items": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:mundane"
+      }
+    }
+  },
+  "cost": 50,
+  "result": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "lightningcraft:demon_warding"
+      }
+    }
+  },
+  "surrounding": [
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "lightningcraft:demon_blood"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "minecraft:stone_sword"
+  },
+  "cost": 90,
+  "result": {
+    "id": "lightningcraft:feather_sword"
+  },
+  "surrounding": [
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ]
+}

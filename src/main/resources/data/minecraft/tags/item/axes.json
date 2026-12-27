@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_axe",
+    "lightningcraft:skyfather_axe",
+    "lightningcraft:mystic_axe",
+    "lightningcraft:kinetic_axe"
+  ]
+}

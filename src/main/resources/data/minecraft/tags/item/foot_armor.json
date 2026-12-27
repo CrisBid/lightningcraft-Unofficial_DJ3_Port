@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_boots",
+    "lightningcraft:skyfather_boots",
+    "lightningcraft:mystic_boots",
+    "lightningcraft:kinetic_boots"
+  ]
+}

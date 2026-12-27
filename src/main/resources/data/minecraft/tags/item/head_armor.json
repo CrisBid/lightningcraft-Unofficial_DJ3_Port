@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_helmet",
+    "lightningcraft:skyfather_helmet",
+    "lightningcraft:mystic_helmet",
+    "lightningcraft:kinetic_helmet"
+  ]
+}

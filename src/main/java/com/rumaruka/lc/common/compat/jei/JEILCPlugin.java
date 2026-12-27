@@ -47,7 +47,8 @@ public class JEILCPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(LCItems.LIGHTNING.get()), ModConts.TRANSFORM);
-        registration.addRecipeCatalyst(new ItemStack(LCItems.LIGHTNING_WAND.get()), ModConts.TRANSFORM);
+        registration.addRecipeCatalyst(new ItemStack(LCItems.GOLF_CLUB.get()), ModConts.TRANSFORM);
+        registration.addRecipeCatalyst(new ItemStack(LCItems.GOLDEN_GOLF_CLUB.get()), ModConts.TRANSFORM);
         registration.addRecipeCatalyst(new ItemStack(LCBlocks.LIGHTNING_CRUSHER.get()), ModConts.CRUSHER);
         registration.addRecipeCatalyst(new ItemStack(LCBlocks.LIGHTNING_INFUSER.get()), ModConts.INFUSION);
         registration.addRecipeCatalyst(new ItemStack(LCBlocks.LIGHTNING_FURNACE.get()), mezz.jei.api.constants.RecipeTypes.SMELTING);

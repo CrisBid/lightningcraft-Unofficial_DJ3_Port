@@ -1,0 +1,24 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "lightningcraft:skyfather_hoe"
+  },
+  "cost": 200,
+  "result": {
+    "id": "lightningcraft:mystic_hoe"
+  },
+  "surrounding": [
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    }
+  ]
+}

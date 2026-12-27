@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lightningcraft:electricium_shovel",
+    "lightningcraft:skyfather_shovel",
+    "lightningcraft:mystic_shovel",
+    "lightningcraft:kinetic_shovel"
+  ]
+}

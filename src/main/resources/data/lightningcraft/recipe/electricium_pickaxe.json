@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    " I ",
+    " I "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/electricium"
+    },
+    "I": {
+      "tag": "c:rods/electricium"
+    }
+  },
+  "result": {
+    "id": "lightningcraft:electricium_pickaxe"
+  }
+}

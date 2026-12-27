@@ -1,0 +1,24 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "lightningcraft:skyfather_leggings"
+  },
+  "cost": 300,
+  "result": {
+    "id": "lightningcraft:mystic_leggings"
+  },
+  "surrounding": [
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    }
+  ]
+}

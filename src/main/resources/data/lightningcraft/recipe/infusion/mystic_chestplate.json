@@ -1,0 +1,24 @@
+{
+  "type": "lightningcraft:infusion",
+  "infuse": {
+    "item": "lightningcraft:skyfather_chestplate"
+  },
+  "cost": 360,
+  "result": {
+    "id": "lightningcraft:mystic_chestplate"
+  },
+  "surrounding": [
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    },
+    {
+      "tag": "c:dusts/mystic"
+    }
+  ]
+}

@@ -31,6 +31,11 @@ public class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void entityRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.rumaruka.lc.init.LCEntity.HELPER_ZOMBIE.get(), net.minecraft.client.renderer.entity.ZombieRenderer::new);
+    }
+
+    @SubscribeEvent
     public static void blockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> tint == 0 && state.getBlock() instanceof AirTerminalBlock t ? t.metal.color : -1,
                 LCBlocks.AIR_TERMINALS.stream().map(b -> (Block) b.get()).toArray(Block[]::new));
